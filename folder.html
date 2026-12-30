@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folder Materi • SMP TELKOM MAKASSAR</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-base="" data-active="p-folder" data-theme="indigo" data-width="narrow" data-crumb="Folder">
+  <main class="lms-page">
+    <!-- Folder Header Banner -->
+    <section class="lms-hero" id="fldHero">
+      <div class="lms-hero-info">
+        <div class="lms-hero-eyebrow" id="fldEyebrow">FOLDER • PERTEMUAN</div>
+        <h1 id="fldTitle">Memuat folder...</h1>
+        <p id="fldDesc"></p>
+      </div>
+      <div class="lms-hero-cta">
+        <button type="button" class="btn btn-white btn-sm" id="btnFldDone">○ Tandai Sudah Dibaca</button>
+        <span id="fldCountLabel" style="font-size:12px; font-weight:700; opacity:0.9;">0 item</span>
+      </div>
+    </section>
+
+    <!-- Quick switch tabs for sibling folders in the same meeting -->
+    <div class="sf-tabs" id="fldSiblingTabs" role="tablist" aria-label="Folder dalam pertemuan ini"></div>
+
+    <!-- Folder File & Material List -->
+    <section class="panel" style="padding:20px;">
+      <div class="panel-head">
+        <div>
+          <h2 id="fldListHeading">Isi Folder</h2>
+          <p>Klik <strong>Buka Preview</strong> untuk membaca dokumen (PDF, PPTX, DOCX, XLSX, dll.) langsung tanpa mengunduh.</p>
+        </div>
+        <a href="admin.html" class="btn btn-sm btn-soft" id="btnAdminManage" style="display:none;">+ Kelola / Tambah File</a>
+      </div>
+      <div id="fldMaterialsHost"></div>
+    </section>
+
+    <nav class="player-nav">
+      <a href="index.html" class="btn btn-sm" id="btnBackMeeting">← Kembali ke Pertemuan</a>
+      <a href="index.html" class="btn btn-sm btn-ghost">Beranda Dashboard</a>
+    </nav>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/lms-shell.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const meetingNum = Number(params.get('p') || 1);
+    const folderId = params.get('f') || '';
+
+    function renderFolderPage() {
+      const m = LKPD.getMeeting(meetingNum);
+      const meetingHref = LKPD.getMeetingHref(meetingNum, '');
+      const meetingLabel = m ? `Pertemuan ${m.num}: ${m.title}` : `Pertemuan ${meetingNum}`;
+      const folders = (m && Array.isArray(m.folders)) ? m.folders.filter((x) => x.status !== 'hidden') : [];
+      const mats = (m && Array.isArray(m.materials)) ? m.materials : [];
+      const folder = folderId === '__unfiled__'
+        ? { id: '__unfiled__', name: 'Materi & File Umum', category: 'lainnya', color: 'blue', desc: 'File yang belum dikelompokkan ke folder tertentu.', progressKey: '' }
+        : (folders.find((x) => x.id === folderId) || folders.find((x) => x.category === 'materi') || folders[0] || null);
+
+      const session = LKPD.getSession();
+      const manageBtn = document.getElementById('btnAdminManage');
+      if (manageBtn && session && session.role === 'pegawai') {
+        manageBtn.style.display = 'inline-flex';
+      }
+
+      document.getElementById('btnBackMeeting').href = meetingHref;
+      document.getElementById('btnBackMeeting').textContent = `← Kembali ke Pertemuan ${meetingNum}`;
+
+      // Update breadcrumb dynamically inside LMS topbar (after lms-shell mounts on DOMContentLoaded)
+      function applyBreadcrumb() {
+        const crumb = document.querySelector('.lms-topbar .breadcrumb');
+        if (!crumb) return false;
+        crumb.innerHTML = '';
+        const aHome = document.createElement('a');
+        aHome.href = 'index.html';
+        aHome.textContent = 'Beranda';
+        const sep1 = document.createElement('span');
+        sep1.className = 'sep';
+        sep1.textContent = '/';
+        const aMeet = document.createElement('a');
+        aMeet.href = meetingHref;
+        aMeet.textContent = `Pertemuan ${meetingNum}`;
+        const sep2 = document.createElement('span');
+        sep2.className = 'sep';
+        sep2.textContent = '/';
+        const cur = document.createElement('span');
+        cur.className = 'current';
+        cur.textContent = folder ? folder.name : 'Folder';
+        crumb.append(aHome, sep1, aMeet, sep2, cur);
+        return true;
+      }
+      if (!applyBreadcrumb()) {
+        document.addEventListener('DOMContentLoaded', applyBreadcrumb, { once: true });
+      }
+
+      // Sibling folder quick tabs
+      const tabsEl = document.getElementById('fldSiblingTabs');
+      const activeId = folder ? folder.id : '';
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const escAttr = (s) => esc(s).replace(/"/g, '&quot;');
+      const isPegawai = Boolean(session && session.role === 'pegawai');
+      tabsEl.innerHTML = folders.map((f) => {
+        const meta = LKPD.getFolderMeta(f.category, f.color);
+        const fMatsAll = mats.filter((x) => x.folderId === f.id);
+        const cnt = isPegawai ? fMatsAll.length : fMatsAll.filter((x) => !x.hidden).length;
+        const target = (f.href && f.href !== '#materi')
+          ? (f.href.startsWith('http') || f.href.startsWith('folder.html') ? f.href : `PERTEMUAN%20${meetingNum}/${f.href}`)
+          : LKPD.getFolderHref(meetingNum, f.id, '');
+        const isActive = f.id === activeId;
+        return `<a href="${escAttr(target)}" class="sf-tab ${isActive ? 'active' : ''}">
+          <span class="sf-tab-dot" style="background:${isActive ? '#fff' : meta.bg};"></span>${esc(f.name)} <span class="sf-tab-cnt">${cnt}</span>
+        </a>`;
+      }).join('');
+
+      if (!folder) {
+        document.getElementById('fldEyebrow').textContent = meetingLabel.toUpperCase();
+        document.getElementById('fldTitle').textContent = 'Folder Tidak Ditemukan';
+        document.getElementById('fldDesc').textContent = 'Folder ini mungkin sudah dihapus atau disembunyikan oleh guru.';
+        document.getElementById('fldCountLabel').textContent = '0 item';
+        document.getElementById('btnFldDone').style.display = 'none';
+        document.getElementById('fldMaterialsHost').innerHTML = '<div class="todo-empty" style="padding:28px;">Silakan kembali ke halaman pertemuan.</div>';
+        return;
+      }
+
+      const meta = LKPD.getFolderMeta(folder.category, folder.color);
+      const hero = document.getElementById('fldHero');
+      hero.style.background = meta.grad;
+
+      document.title = `${folder.name} • Pertemuan ${meetingNum} • SMP TELKOM MAKASSAR`;
+      document.getElementById('fldEyebrow').textContent = `${meta.label.toUpperCase()} • PERTEMUAN ${meetingNum}`;
+      document.getElementById('fldTitle').textContent = folder.name;
+      document.getElementById('fldDesc').textContent = folder.desc || `Daftar file dan materi yang tersimpan di dalam folder ${folder.name}.`;
+      document.getElementById('fldListHeading').textContent = `Daftar File — ${folder.name}`;
+
+      const fItemsAll = folder.id === '__unfiled__'
+        ? mats.filter((x) => !x.folderId || !folders.some((f) => f.id === x.folderId))
+        : mats.filter((x) => x.folderId === folder.id);
+      const fVis = fItemsAll.filter((x) => !x.hidden);
+      const fHid = fItemsAll.length - fVis.length;
+      document.getElementById('fldCountLabel').textContent = isPegawai && fHid > 0
+        ? `${fVis.length} tampil • ${fHid} tersembunyi`
+        : `${fVis.length} item tersimpan`;
+
+      // Done button binding
+      const doneKey = folder.progressKey === 'materi' ? 'materi' : folder.id;
+      const doneBtn = document.getElementById('btnFldDone');
+      const isDone = Boolean((LKPD.getMeta().done || {})[doneKey]);
+      doneBtn.style.display = folder.id === '__unfiled__' ? 'none' : 'inline-flex';
+      doneBtn.textContent = isDone ? (folder.progressKey === 'materi' ? '✓ Sudah Dibaca' : '✓ Selesai') : (folder.progressKey === 'materi' ? '○ Tandai Sudah Dibaca' : '○ Tandai Selesai');
+      doneBtn.onclick = () => {
+        const now = LKPD.toggleDone(doneKey);
+        LKPD.toast(now ? 'Ditandai selesai!' : 'Status diubah menjadi belum selesai.');
+      };
+
+      const imgBase = (meetingNum >= 1 && meetingNum <= 14) ? `PERTEMUAN%20${meetingNum}/` : '';
+      LKPD.renderSingleFolderContents(meetingNum, folder.id, 'fldMaterialsHost', imgBase);
+    }
+
+    renderFolderPage();
+    window.addEventListener('lkpd:updated', renderFolderPage);
+  </script>
+</body>
+</html>

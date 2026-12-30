@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk • Portal DIGITS — SMP Telkom Makassar</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="stylesheet" href="assets/login.css">
+</head>
+<body>
+  <div class="login-shell">
+    <!-- Left Crimson Brand & Illustration Panel -->
+    <section class="login-hero" aria-label="Ilustrasi Portal DIGITS">
+      <div class="login-hero-brand">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="14" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="68 20" stroke-linecap="round"/>
+          <path d="M12 18c2-4 7-6 12-4 2 .8 3.6 2.2 4.5 4" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="20" cy="22" r="4.5" fill="#ffffff"/>
+        </svg>
+        <div class="ypt-text">
+          <span>Yayasan</span>
+          <span>Pendidikan</span>
+        </div>
+        <span class="ypt-main">Telkom</span>
+      </div>
+
+      <div class="login-hero-art">
+        <img src="assets/login-hero.jpg" alt="Ilustrasi Siswa dan Guru SMP Telkom Makassar" onerror="this.style.display='none'">
+      </div>
+    </section>
+
+    <!-- Floating Glossy 3D Sphere on Seam -->
+    <div class="seam-sphere" aria-hidden="true"></div>
+
+    <!-- Right White Login Form Panel -->
+    <section class="login-panel">
+      <div class="login-card-wrap">
+        <div class="login-logo-badge" title="SMP Telkom Makassar">
+          <img src="assets/logo.jpg" alt="Logo SMP Telkom Makassar">
+        </div>
+
+        <h1 class="login-title">Selamat Datang di Portal DIGITS</h1>
+        <p class="login-subtitle">Silakan masuk dengan akun SSO Anda</p>
+
+        <span class="login-field-label">Masuk sebagai</span>
+        <div class="role-switch" role="tablist" aria-label="Pilih peran akun">
+          <button type="button" class="role-btn active" data-role="siswa" role="tab" aria-selected="true">Siswa</button>
+          <button type="button" class="role-btn" data-role="pegawai" role="tab" aria-selected="false">Pegawai</button>
+        </div>
+
+        <div class="login-alert" id="loginAlert" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="usernameInput" id="usernameLabel">NIS</label>
+            <input type="text" id="usernameInput" class="login-input" placeholder="Masukkan NIS" autocomplete="username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="passwordInput">Kata Sandi</label>
+            <div class="input-wrap">
+              <input type="password" id="passwordInput" class="login-input has-icon" placeholder="Masukkan Kata Sandi" autocomplete="current-password" required>
+              <button type="button" class="eye-btn" id="togglePwdBtn" title="Tampilkan / sembunyikan kata sandi" aria-label="Tampilkan kata sandi">
+                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="forgot-row">
+            <button type="button" class="forgot-link" id="btnForgot">Lupa Kata Sandi?</button>
+          </div>
+
+          <button type="submit" class="login-submit">Masuk</button>
+        </form>
+
+        <div class="menu-more">
+          <p class="menu-more-title">Menu Lainnya</p>
+          <button type="button" class="outline-action" id="btnReg">Registrasi Siswa Baru</button>
+          <button type="button" class="outline-action" id="btnHelp">Hubungi Helpdesk</button>
+        </div>
+      </div>
+
+      <!-- Subtle Flowing Wave Decoration -->
+      <svg class="login-wave" viewBox="0 0 800 180" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120 C 180 60, 380 170, 800 90 L 800 180 L 0 180 Z" fill="rgba(220,226,242,0.38)"/>
+        <path d="M0 148 C 220 96, 520 180, 800 124 L 800 180 L 0 180 Z" fill="rgba(205,212,235,0.3)"/>
+      </svg>
+    </section>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="login-modal-backdrop" id="infoModal">
+    <div class="login-modal" role="dialog" aria-modal="true">
+      <div class="login-modal-head">
+        <h3 id="infoModalTitle">Informasi</h3>
+        <button type="button" class="login-modal-close" id="infoModalClose" aria-label="Tutup">✕</button>
+      </div>
+      <div class="login-modal-body" id="infoModalBody"></div>
+      <div class="login-modal-foot">
+        <button type="button" class="modal-ok-btn" id="infoModalOk">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    // If already logged in, route based on role
+    const existingSession = window.LKPD && LKPD.getSession();
+    if (existingSession) {
+      window.location.replace(existingSession.role === 'pegawai' ? 'admin.html' : 'index.html');
+    }
+
+    let currentRole = 'siswa';
+    const roleBtns = document.querySelectorAll('.role-btn');
+    const usernameLabel = document.getElementById('usernameLabel');
+    const usernameInput = document.getElementById('usernameInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const alertBox = document.getElementById('loginAlert');
+
+    const EYE_OFF = '<path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>';
+    const EYE_ON = '<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>';
+
+    function clearAlert() {
+      alertBox.classList.remove('show');
+      alertBox.textContent = '';
+    }
+
+    roleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentRole = btn.dataset.role;
+        roleBtns.forEach((b) => {
+          const act = b === btn;
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-selected', String(act));
+        });
+        if (currentRole === 'siswa') {
+          usernameLabel.textContent = 'NIS';
+          usernameInput.placeholder = 'Masukkan NIS';
+        } else {
+          usernameLabel.textContent = 'NIP / Username';
+          usernameInput.placeholder = 'Masukkan NIP / Username';
+        }
+        clearAlert();
+        usernameInput.focus();
+      });
+    });
+
+    document.getElementById('togglePwdBtn').addEventListener('click', () => {
+      const show = passwordInput.type === 'password';
+      passwordInput.type = show ? 'text' : 'password';
+      document.getElementById('eyeIcon').innerHTML = show ? EYE_ON : EYE_OFF;
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearAlert();
+      const res = LKPD.login(currentRole, usernameInput.value, passwordInput.value);
+      if (!res.ok) {
+        alertBox.textContent = res.message;
+        alertBox.classList.add('show');
+        return;
+      }
+      // Route based on role: Siswa -> Dashboard Utama, Pegawai -> Panel Manajemen
+      const target = res.session.role === 'pegawai' ? 'admin.html' : 'index.html';
+      window.location.replace(target);
+    });
+
+    // Modal helper
+    const modal = document.getElementById('infoModal');
+    function openInfo(title, html) {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').innerHTML = html;
+      modal.classList.add('open');
+    }
+    const closeInfo = () => modal.classList.remove('open');
+    document.getElementById('infoModalClose').addEventListener('click', closeInfo);
+    document.getElementById('infoModalOk').addEventListener('click', closeInfo);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeInfo(); });
+
+    document.getElementById('btnForgot').addEventListener('click', () => {
+      openInfo(
+        'Lupa Kata Sandi?',
+        'Silakan hubungi guru mata pelajaran Informatika atau admin sekolah SMP Telkom Makassar untuk reset kata sandi akun SSO Anda.'
+      );
+    });
+    document.getElementById('btnReg').addEventListener('click', () => {
+      openInfo(
+        'Registrasi Siswa Baru',
+        'Pendaftaran akun siswa dilakukan oleh wali kelas atau operator sekolah SMP Telkom Makassar. Gunakan NIS yang telah diberikan untuk masuk sebagai <strong>Siswa</strong>.'
+      );
+    });
+    document.getElementById('btnHelp').addEventListener('click', () => {
+      openInfo(
+        'Hubungi Helpdesk',
+        'Mengalami kendala masuk ke Portal DIGITS LKPD Digital? Silakan hubungi <strong>Unit IT / Guru Pengampu Informatika SMP Telkom Makassar</strong> pada jam kerja sekolah.'
+      );
+    });
+  </script>
+</body>
+</html>

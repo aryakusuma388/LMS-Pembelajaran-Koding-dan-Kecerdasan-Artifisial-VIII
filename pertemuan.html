@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertemuan • SMP TELKOM MAKASSAR</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-base="" data-active="p-dyn" data-theme="indigo" data-width="narrow" data-crumb="Pertemuan">
+  <main class="lms-page">
+    <section class="lms-hero">
+      <div class="lms-hero-info">
+        <div class="lms-hero-eyebrow" id="dynEyebrow">MODUL</div>
+        <h1 id="dynTitle">Memuat pertemuan...</h1>
+        <p id="dynDesc"></p>
+      </div>
+    </section>
+
+    <section class="lesson-list" id="dynLessonList" aria-label="Daftar aktivitas pertemuan"></section>
+
+    <section class="panel" id="materi" style="display:none;">
+      <div class="panel-head">
+        <div>
+          <h2>File Umum (Belum Masuk Folder)</h2>
+          <p>File yang belum dikelompokkan ke folder tertentu.</p>
+        </div>
+      </div>
+      <div id="dynMaterials"></div>
+    </section>
+
+    <nav class="player-nav">
+      <a href="index.html" class="btn btn-sm">← Kembali ke Dashboard</a>
+    </nav>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/lms-shell.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const num = Number(params.get('p') || 15);
+    function renderDyn() {
+      const m = LKPD.getMeeting(num);
+      document.title = m ? `Pertemuan ${m.num}: ${m.title} • SMP TELKOM MAKASSAR` : 'Pertemuan Tidak Ditemukan';
+      document.getElementById('dynEyebrow').textContent = `MODUL ${String(num).padStart(2, '0')} • ${m && m.status === 'active' ? 'AKTIF' : 'SEGERA HADIR'}`;
+      document.getElementById('dynTitle').textContent = m ? m.title : `Pertemuan ${num}`;
+      document.getElementById('dynDesc').textContent = m ? m.desc : 'Pertemuan ini belum tersedia di daftar modul.';
+      LKPD.renderMeetingLessonCards(num, 'dynLessonList', 'dynMaterials', '');
+      LKPD.renderMeetingMaterials(num, 'dynMaterials', '', 'materi');
+    }
+    renderDyn();
+    window.addEventListener('lkpd:updated', renderDyn);
+  </script>
+</body>
+</html>

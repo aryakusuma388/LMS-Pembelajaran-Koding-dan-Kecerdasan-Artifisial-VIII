@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Manajemen • SMP TELKOM MAKASSAR</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-base="" data-active="admin" data-theme="indigo" data-crumb="Panel Manajemen">
+  <main class="lms-page">
+
+    <!-- Header Hero -->
+    <section class="lms-hero" style="margin-bottom:18px;">
+      <div class="lms-hero-info">
+        <div class="lms-hero-eyebrow">Akses Khusus Pegawai / Guru • NIP 26000054</div>
+        <h1>Manajemen Portal &amp; Menu Siswa</h1>
+        <p>
+          Kelola jumlah pertemuan, ubah judul &amp; status modul, input materi teks/gambar/tautan,
+          serta kirim pengumuman ke kolom <em>Sapa &amp; Catatan</em> siswa secara langsung.
+        </p>
+      </div>
+      <div class="lms-hero-cta">
+        <a href="index.html" class="btn btn-white btn-lg">Pratinjau Dashboard Siswa →</a>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="admin-kpi-grid" aria-label="Ringkasan manajemen">
+      <div class="admin-kpi-card">
+        <div class="admin-kpi-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="admin-kpi-meta">
+          <strong id="kpiMeetings">14</strong>
+          <span>Total Pertemuan</span>
+        </div>
+      </div>
+      <div class="admin-kpi-card">
+        <div class="admin-kpi-ico green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="admin-kpi-meta">
+          <strong id="kpiFolders">3</strong>
+          <span id="kpiActiveLabel">Total Folder • 1 Aktif</span>
+        </div>
+      </div>
+      <div class="admin-kpi-card">
+        <div class="admin-kpi-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </div>
+        <div class="admin-kpi-meta">
+          <strong id="kpiMaterials">5</strong>
+          <span>Total Materi Terinput</span>
+        </div>
+      </div>
+      <div class="admin-kpi-card">
+        <div class="admin-kpi-ico red">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="admin-kpi-meta">
+          <strong id="kpiFeed">4</strong>
+          <span>Pesan Sapa &amp; Catatan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="admin-tabs" role="tablist" aria-label="Menu manajemen">
+      <button type="button" class="admin-tab active" data-pane="pane-meetings">1. Jumlah &amp; Daftar Pertemuan</button>
+      <button type="button" class="admin-tab" data-pane="pane-folders">2. Kelola Folder</button>
+      <button type="button" class="admin-tab" data-pane="pane-materials">3. Input &amp; Kelola Materi</button>
+      <button type="button" class="admin-tab" data-pane="pane-feed">4. Pengumuman &amp; Sapa Catatan</button>
+      <button type="button" class="admin-tab" data-pane="pane-settings">5. Pengaturan &amp; Backup</button>
+    </div>
+
+    <!-- TAB 1: Manajemen Jumlah & Daftar Pertemuan -->
+    <section class="admin-pane active" id="pane-meetings">
+      <div class="d-card">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h3l5 4V6L6 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            </span>
+            <span>Kelola Jumlah &amp; Detail Pertemuan</span>
+          </div>
+          <div class="d-head-actions">
+            <span class="save-status" id="saveStatus">Perubahan tersimpan otomatis</span>
+          </div>
+        </div>
+        <div class="d-card-body">
+          <div class="admin-toolbar">
+            <div class="admin-count-ctrl">
+              <label for="meetingCountInput" style="font-size:13px; font-weight:700;">Jumlah Pertemuan:</label>
+              <input type="number" id="meetingCountInput" min="1" max="24" value="14">
+              <button type="button" class="btn btn-sm btn-primary" id="btnApplyCount">Terapkan Jumlah</button>
+              <button type="button" class="btn btn-sm btn-soft" id="btnAddOneMeeting">+ Tambah 1 Pertemuan</button>
+            </div>
+            <span style="font-size:12px; color:var(--ink-muted);">Rentang: 1–24 pertemuan. Perubahan langsung tampil di menu siswa.</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:60px;">No.</th>
+                  <th style="width:22%;">Judul Pertemuan</th>
+                  <th style="width:13%;">Label Ikon</th>
+                  <th style="width:29%;">Deskripsi Singkat</th>
+                  <th style="width:13%;">Status</th>
+                  <th style="width:16%;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminMeetingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Kelola Folder (Materi, LKPD, Asesmen) -->
+    <section class="admin-pane" id="pane-folders">
+      <div class="d-card" style="margin-bottom:18px;">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+            </span>
+            <span>Tambah Folder Baru</span>
+          </div>
+          <div class="d-head-actions">
+            <select id="fldMeetingSelect" class="d-pill-select" aria-label="Pilih pertemuan untuk folder"></select>
+          </div>
+        </div>
+        <div class="d-card-body">
+          <div class="sf-quick-bar">
+            <span class="sf-quick-label">Tambah cepat:</span>
+            <button type="button" class="btn btn-sm sf-materi" style="border:none;" data-quick-folder="materi">+ Folder Materi</button>
+            <button type="button" class="btn btn-sm sf-lkpd" style="border:none;" data-quick-folder="lkpd">+ Folder LKPD</button>
+            <button type="button" class="btn btn-sm sf-asesmen" style="border:none;" data-quick-folder="asesmen">+ Folder Asesmen</button>
+          </div>
+
+          <form id="folderForm">
+            <div class="admin-form-grid">
+              <div>
+                <label class="admin-label" for="fldName">Judul Kartu / Nama Folder</label>
+                <input type="text" id="fldName" class="cell-input" placeholder="Contoh: LKPD 3: Proyek Mini AI" required>
+              </div>
+              <div>
+                <label class="admin-label" for="fldCategory">Kategori</label>
+                <select id="fldCategory" class="cell-select">
+                  <option value="materi">Materi</option>
+                  <option value="lkpd">LKPD</option>
+                  <option value="asesmen">Asesmen / Evaluasi</option>
+                  <option value="lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div>
+                <label class="admin-label" for="fldColor">Warna Ikon &amp; Tombol</label>
+                <select id="fldColor" class="cell-select">
+                  <option value="blue">Biru Slate (Materi)</option>
+                  <option value="purple">Ungu (LKPD 1)</option>
+                  <option value="orange">Oranye (LKPD 2)</option>
+                  <option value="navy">Biru Tua (Asesmen / Tes)</option>
+                </select>
+              </div>
+              <div>
+                <label class="admin-label" for="fldBtnLabel">Teks Tombol (opsional)</label>
+                <input type="text" id="fldBtnLabel" class="cell-input" placeholder="Contoh: Buka LKPD → / Mulai Tes →">
+              </div>
+              <div class="full">
+                <label class="admin-label" for="fldDesc">Deskripsi Singkat</label>
+                <input type="text" id="fldDesc" class="cell-input" placeholder="Penjelasan singkat aktivitas yang muncul di bawah judul kartu...">
+              </div>
+              <div>
+                <label class="admin-label" for="fldHref">Link Halaman / URL Tujuan (opsional)</label>
+                <input type="text" id="fldHref" class="cell-input" placeholder="Kosongkan agar mengarah ke daftar materi di bawah">
+              </div>
+              <div>
+                <label class="admin-label" for="fldStatus">Status Tampil</label>
+                <select id="fldStatus" class="cell-select">
+                  <option value="active">Aktif (Tampil ke Siswa)</option>
+                  <option value="hidden">Disembunyikan</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+              <button type="submit" class="btn btn-primary">+ Tambah Kartu Folder ke Pertemuan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="d-card">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+            </span>
+            <span id="fldListTitle">Daftar Folder Pertemuan 1</span>
+          </div>
+        </div>
+        <div class="d-card-body" id="fldListContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Input & Kelola Materi -->
+    <section class="admin-pane" id="pane-materials">
+      <div class="d-card" style="margin-bottom:18px;">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            </span>
+            <span>Input Materi Baru</span>
+          </div>
+          <div class="d-head-actions">
+            <select id="matMeetingSelect" class="d-pill-select" aria-label="Pilih pertemuan"></select>
+          </div>
+        </div>
+        <div class="d-card-body">
+          <form id="materialForm">
+            <div class="admin-form-grid">
+              <div>
+                <label class="admin-label" for="matTitle">Judul Materi</label>
+                <input type="text" id="matTitle" class="cell-input" placeholder="Contoh: Rangkuman Algoritma Dasar" required>
+              </div>
+              <div>
+                <label class="admin-label" for="matType">Jenis Materi</label>
+                <select id="matType" class="cell-select">
+                  <option value="file">File Dokumen / Media (PDF, Video, Audio, Teks, Office)</option>
+                  <option value="image">Gambar (Upload / URL)</option>
+                  <option value="text">Teks / Ringkasan Bacaan</option>
+                  <option value="link">Tautan Video / PDF / Web</option>
+                </select>
+              </div>
+
+              <div class="full">
+                <label class="admin-label" for="matFolderSelect">Folder Tujuan (Materi / LKPD / Asesmen)</label>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <select id="matFolderSelect" class="cell-select" style="flex:1; min-width:220px;"></select>
+                  <button type="button" class="btn btn-sm btn-soft" id="btnJumpNewFolder">+ Kelola Folder</button>
+                </div>
+              </div>
+
+              <!-- Dynamic fields by type -->
+              <div class="full" id="matFieldDoc">
+                <label class="admin-label" for="matDocFile">Upload File Materi (bisa dipreview langsung oleh siswa)</label>
+                <div class="file-dropzone" id="matDocDrop" tabindex="0" role="button" aria-label="Pilih atau seret file ke sini">
+                  <strong>Klik untuk memilih file atau seret &amp; lepas ke sini</strong>
+                  <span>Mendukung PDF, PPTX (slide deck), DOCX (halaman dokumen), XLSX/CSV (tabel), Markdown, HTML, Gambar, Video, Audio, Teks/Kode, &amp; ZIP — dibuka langsung tanpa unduh!</span>
+                  <input type="file" id="matDocFile" style="display:none;" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.svg,.mp4,.webm,.mp3,.wav,.ogg,.m4a,.txt,.md,.csv,.json,.html,.css,.js,.py,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip">
+                </div>
+                <div class="file-selected-bar" id="matDocSelected">
+                  <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <span class="file-type-chip" id="matDocChip">FILE</span>
+                    <div style="min-width:0;">
+                      <div id="matDocName" style="font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+                      <div id="matDocMeta" style="font-size:11.5px; color:var(--ink-muted);"></div>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-shrink:0;">
+                    <button type="button" class="btn btn-sm btn-soft" id="btnPreviewDraftFile">Preview</button>
+                    <button type="button" class="btn btn-sm btn-danger-ghost" id="btnClearDraftFile">✕</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="full" id="matFieldText">
+                <label class="admin-label" for="matContent" id="matContentLabel">Isi Materi / Catatan Belajar</label>
+                <textarea id="matContent" class="sheet-textarea" placeholder="Tulis penjelasan materi atau petunjuk singkat untuk siswa..."></textarea>
+              </div>
+
+              <div class="full" id="matFieldUrl" style="display:none;">
+                <label class="admin-label" for="matUrl" id="matUrlLabel">URL Tautan / File Gambar</label>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <input type="text" id="matUrl" class="cell-input" style="flex:1; min-width:220px;" placeholder="https://...">
+                  <button type="button" class="btn btn-sm btn-soft" id="btnPreviewDraftUrl" style="display:none;">Preview Link</button>
+                </div>
+              </div>
+
+              <div class="full" id="matFieldFile" style="display:none;">
+                <label class="admin-label" for="matFile">Atau Upload Gambar dari Komputer (dikompresi otomatis)</label>
+                <input type="file" id="matFile" accept="image/*" class="cell-input" style="padding:7px;">
+                <span id="matFileHint" style="display:block; font-size:11.5px; color:var(--ink-muted); margin-top:4px;"></span>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+              <button type="submit" class="btn btn-primary">+ Simpan Materi ke Pertemuan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="d-card">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            </span>
+            <span id="matListTitle">Daftar Materi Pertemuan 1</span>
+          </div>
+          <div class="d-head-actions">
+            <select id="matFilterFolder" class="d-pill-select" aria-label="Filter berdasarkan folder"></select>
+            <button type="button" class="btn btn-sm" id="btnShowAllMat" title="Tampilkan semua isi folder ini ke siswa">Tampilkan Semua</button>
+            <button type="button" class="btn btn-sm" id="btnHideAllMat" title="Sembunyikan semua isi folder ini dari siswa">Sembunyikan Semua</button>
+            <a id="btnOpenSelectedFolder" href="folder.html?p=1&f=p1_f_materi" class="btn btn-sm btn-soft">Lihat Isi Folder →</a>
+          </div>
+        </div>
+        <div class="d-card-body" id="matListContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Pengumuman & Moderasi Sapa & Catatan -->
+    <section class="admin-pane" id="pane-feed">
+      <div class="d-card" style="margin-bottom:18px;">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h3l5 4V6L6 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            </span>
+            <span>Kirim Pengumuman ke Dashboard Siswa</span>
+          </div>
+        </div>
+        <div class="d-card-body">
+          <form id="announceForm">
+            <div class="admin-form-grid">
+              <div>
+                <label class="admin-label" for="annAuthor">Nama Pengirim</label>
+                <input type="text" id="annAuthor" class="cell-input" value="GURU INFORMATIKA">
+              </div>
+              <div>
+                <label class="admin-label" for="annColor">Warna Avatar</label>
+                <select id="annColor" class="cell-select">
+                  <option value="#d95a63">Merah Telkom</option>
+                  <option value="#484d7a">Slate Indigo</option>
+                  <option value="#2ea44f">Hijau</option>
+                  <option value="#7c5cbf">Ungu</option>
+                </select>
+              </div>
+              <div class="full">
+                <label class="admin-label" for="annText">Isi Pengumuman</label>
+                <textarea id="annText" class="sheet-textarea" style="min-height:84px;" placeholder="Tulis pengumuman atau instruksi untuk seluruh siswa..." required></textarea>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+              <button type="submit" class="btn btn-primary">Publikasikan Pengumuman</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="d-card">
+        <div class="d-card-head">
+          <div class="d-card-title"><span>Moderasi Pesan Sapa &amp; Catatan</span></div>
+        </div>
+        <div class="d-card-body" id="adminFeedList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Pengaturan Portal & Backup JSON -->
+    <section class="admin-pane" id="pane-settings">
+      <div class="d-card">
+        <div class="d-card-head">
+          <div class="d-card-title"><span>Pengaturan Umum &amp; Backup Data</span></div>
+        </div>
+        <div class="d-card-body">
+          <form id="settingsForm" style="margin-bottom:24px;">
+            <div class="admin-form-grid">
+              <div>
+                <label class="admin-label" for="setCourseTitle">Judul Portal / Kursus (tampil di topbar siswa)</label>
+                <input type="text" id="setCourseTitle" class="cell-input">
+              </div>
+              <div>
+                <label class="admin-label" for="setSemesterInfo">Subjudul / Angkatan</label>
+                <input type="text" id="setSemesterInfo" class="cell-input">
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <button type="submit" class="btn btn-primary btn-sm">Simpan Pengaturan</button>
+            </div>
+          </form>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
+
+          <h3 style="margin:0 0 8px; font-size:14.5px; font-weight:800;">Backup &amp; Restore Konfigurasi (JSON)</h3>
+          <p style="margin:0 0 14px; font-size:13px; color:var(--ink-muted);">
+            Simpan seluruh pengaturan pertemuan &amp; materi ke file <code>.json</code> untuk dicadangkan atau dipindahkan ke perangkat lain.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <button type="button" class="btn btn-sm" id="btnExportJson">Unduh Backup (.json)</button>
+            <label class="btn btn-sm btn-soft" style="cursor:pointer;">
+              Import Backup (.json)
+              <input type="file" id="importJsonFile" accept="application/json" style="display:none;">
+            </label>
+            <button type="button" class="btn btn-sm btn-danger-ghost" id="btnResetAll" style="border:1px solid var(--danger-border);">Reset ke Pengaturan Awal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/lms-shell.js"></script>
+  <script>
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escAttr = (s) => esc(s).replace(/"/g, '&quot;');
+
+    let selectedMatMeeting = 1;
+    let selectedFolderMeeting = 1;
+    let selectedMatFolder = '';
+    let filterMatFolder = 'all';
+    let pendingImageDataUrl = '';
+    let pendingDocFile = null;
+
+    // Tabs
+    document.querySelectorAll('.admin-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab').forEach((t) => t.classList.remove('active'));
+        document.querySelectorAll('.admin-pane').forEach((p) => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.pane).classList.add('active');
+      });
+    });
+
+    function switchToFolders(num) {
+      selectedFolderMeeting = Number(num);
+      document.querySelector('.admin-tab[data-pane="pane-folders"]').click();
+      renderFoldersTab();
+    }
+
+    function switchToMaterials(num, folderId = '') {
+      selectedMatMeeting = Number(num);
+      selectedMatFolder = folderId || '';
+      filterMatFolder = folderId || 'all';
+      document.querySelector('.admin-tab[data-pane="pane-materials"]').click();
+      renderMaterialsTab();
+    }
+
+    function renderKpis() {
+      const cfg = LKPD.getCourseConfig();
+      const activeCount = cfg.meetings.filter((m) => m.status === 'active').length;
+      const totalFolders = cfg.meetings.reduce((sum, m) => sum + ((m.folders && m.folders.length) || 0), 0);
+      const totalMats = cfg.meetings.reduce((sum, m) => sum + ((m.materials && m.materials.length) || 0), 0);
+      document.getElementById('kpiMeetings').textContent = cfg.meetings.length;
+      document.getElementById('kpiFolders').textContent = totalFolders;
+      document.getElementById('kpiActiveLabel').textContent = `Total Folder • ${activeCount} P. Aktif`;
+      document.getElementById('kpiMaterials').textContent = totalMats;
+      document.getElementById('kpiFeed').textContent = LKPD.getFeed().length;
+    }
+
+    function renderMeetingsTab() {
+      const cfg = LKPD.getCourseConfig();
+      document.getElementById('meetingCountInput').value = cfg.meetings.length;
+      const tbody = document.getElementById('adminMeetingsBody');
+      tbody.innerHTML = cfg.meetings.map((m) => {
+        const href = LKPD.getMeetingHref(m.num, '');
+        const fldCount = (m.folders && m.folders.length) || 0;
+        const matCount = (m.materials && m.materials.length) || 0;
+        return `
+          <tr>
+            <td style="text-align:center;"><span class="admin-num-pill">${m.num}</span></td>
+            <td><input type="text" class="cell-input" data-mnum="${m.num}" data-field="title" value="${escAttr(m.title)}"></td>
+            <td><input type="text" class="cell-input" data-mnum="${m.num}" data-field="shortLabel" value="${escAttr(m.shortLabel)}" placeholder="AI Dasar"></td>
+            <td><input type="text" class="cell-input" data-mnum="${m.num}" data-field="desc" value="${escAttr(m.desc)}"></td>
+            <td>
+              <select class="cell-select" data-mnum="${m.num}" data-field="status">
+                <option value="active" ${m.status === 'active' ? 'selected' : ''}>Aktif</option>
+                <option value="upcoming" ${m.status === 'upcoming' ? 'selected' : ''}>Segera Hadir</option>
+                <option value="hidden" ${m.status === 'hidden' ? 'selected' : ''}>Disembunyikan</option>
+              </select>
+            </td>
+            <td>
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <button type="button" class="btn btn-sm" data-open-fld="${m.num}">Folder (${fldCount})</button>
+                <button type="button" class="btn btn-sm btn-soft" data-open-mat="${m.num}">Materi (${matCount})</button>
+                <a href="${href}" class="btn btn-sm" style="text-align:center;">Lihat Siswa →</a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-mnum]').forEach((el) => {
+        el.addEventListener('change', () => {
+          LKPD.updateMeeting(Number(el.dataset.mnum), { [el.dataset.field]: el.value });
+          LKPD.toast(`Pertemuan ${el.dataset.mnum} diperbarui.`);
+        });
+      });
+
+      tbody.querySelectorAll('[data-open-fld]').forEach((btn) => {
+        btn.addEventListener('click', () => switchToFolders(btn.dataset.openFld));
+      });
+      tbody.querySelectorAll('[data-open-mat]').forEach((btn) => {
+        btn.addEventListener('click', () => switchToMaterials(btn.dataset.openMat));
+      });
+    }
+
+    document.getElementById('btnApplyCount').addEventListener('click', () => {
+      const val = Number(document.getElementById('meetingCountInput').value);
+      if (isNaN(val) || val < 1 || val > 24) {
+        LKPD.toast('Masukkan jumlah pertemuan antara 1 hingga 24.');
+        return;
+      }
+      const curLen = LKPD.getCourseConfig().meetings.length;
+      if (val < curLen && !confirm(`Kurangi jumlah pertemuan dari ${curLen} menjadi ${val}? Pertemuan di atas nomor ${val} akan dihapus dari menu.`)) {
+        document.getElementById('meetingCountInput').value = curLen;
+        return;
+      }
+      LKPD.setMeetingCount(val);
+      if (selectedMatMeeting > val) selectedMatMeeting = val;
+      LKPD.toast(`Jumlah pertemuan diubah menjadi ${val}.`);
+    });
+
+    document.getElementById('btnAddOneMeeting').addEventListener('click', () => {
+      const curLen = LKPD.getCourseConfig().meetings.length;
+      if (curLen >= 24) { LKPD.toast('Maksimal 24 pertemuan.'); return; }
+      LKPD.setMeetingCount(curLen + 1);
+      LKPD.toast(`Pertemuan ${curLen + 1} ditambahkan!`);
+    });
+
+    // Folders Tab (Materi, LKPD, Asesmen, Lainnya)
+    function renderFoldersTab() {
+      const cfg = LKPD.getCourseConfig();
+      const sel = document.getElementById('fldMeetingSelect');
+      if (selectedFolderMeeting > cfg.meetings.length) selectedFolderMeeting = cfg.meetings.length;
+      sel.innerHTML = cfg.meetings.map((m) =>
+        `<option value="${m.num}" ${Number(m.num) === Number(selectedFolderMeeting) ? 'selected' : ''}>Pertemuan ${m.num}: ${esc(m.title)}</option>`
+      ).join('');
+
+      const cur = LKPD.getMeeting(selectedFolderMeeting);
+      document.getElementById('fldListTitle').textContent = `Daftar Folder Pertemuan ${selectedFolderMeeting}: ${cur ? cur.title : ''}`;
+      const folders = (cur && Array.isArray(cur.folders)) ? cur.folders : [];
+      const mats = (cur && Array.isArray(cur.materials)) ? cur.materials : [];
+      const host = document.getElementById('fldListContainer');
+
+      if (!folders.length) {
+        host.innerHTML = '<div class="todo-empty">Belum ada folder pada pertemuan ini. Gunakan tombol tambah cepat (+ Folder Materi / + Folder LKPD / + Folder Asesmen) atau form di atas.</div>';
+        return;
+      }
+
+      host.innerHTML = folders.map((f, idx) => {
+        const meta = LKPD.getFolderMeta(f.category, f.color);
+        const cnt = mats.filter((x) => x.folderId === f.id).length;
+        return `
+          <div class="sf-card-editor">
+            <div class="sf-card-editor-top">
+              <div class="sf-card-editor-num">
+                <span class="sf-ico" style="background:${meta.bg}; color:#fff; width:36px; height:36px;">${meta.icon}</span>
+                <span>Kartu #${idx + 1}</span>
+                <span class="sf-color-swatch" style="background:${meta.bg};">${esc(meta.label)}</span>
+              </div>
+              <div class="sf-admin-actions">
+                <button type="button" class="sf-move-btn" data-move-fld="${escAttr(f.id)}" data-dir="-1" title="Geser ke atas" ${idx === 0 ? 'disabled' : ''}>▲</button>
+                <button type="button" class="sf-move-btn" data-move-fld="${escAttr(f.id)}" data-dir="1" title="Geser ke bawah" ${idx === folders.length - 1 ? 'disabled' : ''}>▼</button>
+                <button type="button" class="btn btn-sm btn-soft" data-fill-fld="${escAttr(f.id)}">+ Isi (${cnt})</button>
+                <button type="button" class="btn btn-sm btn-danger-ghost" data-del-fld="${escAttr(f.id)}" style="border:1px solid var(--danger-border);">Hapus</button>
+              </div>
+            </div>
+            <div class="sf-card-editor-grid">
+              <div class="span-2">
+                <label class="admin-label" style="margin-bottom:3px;">Judul Kartu / Folder</label>
+                <input type="text" class="cell-input" data-fid="${escAttr(f.id)}" data-ffield="name" value="${escAttr(f.name)}">
+              </div>
+              <div>
+                <label class="admin-label" style="margin-bottom:3px;">Kategori</label>
+                <select class="cell-select" data-fid="${escAttr(f.id)}" data-ffield="category">
+                  <option value="materi" ${f.category === 'materi' ? 'selected' : ''}>Materi</option>
+                  <option value="lkpd" ${f.category === 'lkpd' ? 'selected' : ''}>LKPD</option>
+                  <option value="asesmen" ${f.category === 'asesmen' ? 'selected' : ''}>Asesmen</option>
+                  <option value="lainnya" ${f.category === 'lainnya' ? 'selected' : ''}>Lainnya</option>
+                </select>
+              </div>
+              <div>
+                <label class="admin-label" style="margin-bottom:3px;">Warna Kartu</label>
+                <select class="cell-select" data-fid="${escAttr(f.id)}" data-ffield="color">
+                  <option value="blue" ${meta.colorKey === 'blue' ? 'selected' : ''}>Biru Slate</option>
+                  <option value="purple" ${meta.colorKey === 'purple' ? 'selected' : ''}>Ungu</option>
+                  <option value="orange" ${meta.colorKey === 'orange' ? 'selected' : ''}>Oranye</option>
+                  <option value="navy" ${meta.colorKey === 'navy' ? 'selected' : ''}>Biru Tua</option>
+                </select>
+              </div>
+              <div class="span-2">
+                <label class="admin-label" style="margin-bottom:3px;">Deskripsi</label>
+                <input type="text" class="cell-input" data-fid="${escAttr(f.id)}" data-ffield="desc" value="${escAttr(f.desc)}" placeholder="Deskripsi singkat aktivitas...">
+              </div>
+              <div>
+                <label class="admin-label" style="margin-bottom:3px;">Teks Tombol</label>
+                <input type="text" class="cell-input" data-fid="${escAttr(f.id)}" data-ffield="btnLabel" value="${escAttr(f.btnLabel)}" placeholder="Buka →">
+              </div>
+              <div>
+                <label class="admin-label" style="margin-bottom:3px;">Status</label>
+                <select class="cell-select" data-fid="${escAttr(f.id)}" data-ffield="status">
+                  <option value="active" ${f.status !== 'hidden' ? 'selected' : ''}>Aktif</option>
+                  <option value="hidden" ${f.status === 'hidden' ? 'selected' : ''}>Sembunyi</option>
+                </select>
+              </div>
+              <div class="span-2">
+                <label class="admin-label" style="margin-bottom:3px;">Label Path / Keterangan Kecil (opsional)</label>
+                <input type="text" class="cell-input" data-fid="${escAttr(f.id)}" data-ffield="pathLabel" value="${escAttr(f.pathLabel)}" placeholder="PERTEMUAN ${selectedFolderMeeting}/${escAttr(f.name)}/">
+              </div>
+              <div class="span-2">
+                <label class="admin-label" style="margin-bottom:3px;">Link Halaman / URL Tujuan (opsional)</label>
+                <input type="text" class="cell-input" data-fid="${escAttr(f.id)}" data-ffield="href" value="${escAttr(f.href)}" placeholder="Kosongkan untuk buka folder di halaman ini">
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      host.querySelectorAll('[data-move-fld]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          LKPD.moveFolder(selectedFolderMeeting, btn.dataset.moveFld, Number(btn.dataset.dir));
+          LKPD.toast('Urutan kartu diperbarui.');
+        });
+      });
+
+      host.querySelectorAll('[data-fid]').forEach((el) => {
+        el.addEventListener('change', () => {
+          const ok = LKPD.updateFolder(selectedFolderMeeting, el.dataset.fid, { [el.dataset.ffield]: el.value });
+          if (!ok) { LKPD.toast('Nama folder tidak boleh kosong.'); renderFoldersTab(); return; }
+          LKPD.toast('Folder diperbarui.');
+          renderFoldersTab();
+        });
+      });
+
+      host.querySelectorAll('[data-fill-fld]').forEach((btn) => {
+        btn.addEventListener('click', () => switchToMaterials(selectedFolderMeeting, btn.dataset.fillFld));
+      });
+
+      host.querySelectorAll('[data-del-fld]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = folders.find((x) => x.id === btn.dataset.delFld);
+          const cnt = mats.filter((x) => x.folderId === btn.dataset.delFld).length;
+          const msg = cnt > 0
+            ? `Hapus folder "${target ? target.name : ''}"? (${cnt} item di dalamnya tetap aman dan dipindahkan ke Materi Umum.)`
+            : `Hapus folder "${target ? target.name : ''}"?`;
+          if (!confirm(msg)) return;
+          LKPD.deleteFolder(selectedFolderMeeting, btn.dataset.delFld);
+          if (selectedMatFolder === btn.dataset.delFld) selectedMatFolder = '';
+          if (filterMatFolder === btn.dataset.delFld) filterMatFolder = 'all';
+          LKPD.toast('Folder dihapus.');
+        });
+      });
+    }
+
+    document.getElementById('fldMeetingSelect').addEventListener('change', (e) => {
+      selectedFolderMeeting = Number(e.target.value);
+      renderFoldersTab();
+    });
+
+    document.querySelectorAll('[data-quick-folder]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.quickFolder;
+        const presets = {
+          materi: { name: 'Materi Baru', color: 'blue', btnLabel: 'Lihat Materi ↓', desc: 'Kumpulan file bacaan, slide presentasi, dan video materi' },
+          lkpd: { name: 'LKPD Baru', color: 'purple', btnLabel: 'Buka LKPD →', desc: 'Lembar Kerja Peserta Didik individu atau kelompok' },
+          asesmen: { name: 'Evaluasi / Asesmen', color: 'navy', btnLabel: 'Mulai Tes →', desc: 'Kuis, tes formatif, dan evaluasi pemahaman siswa' }
+        };
+        const p = presets[cat];
+        const existing = LKPD.getFolders(selectedFolderMeeting).filter((f) => f.category === cat).length;
+        const name = existing > 0 ? `${p.name} ${existing + 1}` : p.name;
+        LKPD.addFolder(selectedFolderMeeting, { name, category: cat, color: p.color, btnLabel: p.btnLabel, desc: p.desc, status: 'active' });
+        LKPD.toast(`Kartu "${name}" ditambahkan ke Pertemuan ${selectedFolderMeeting}!`);
+      });
+    });
+
+    document.getElementById('folderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fldName').value.trim();
+      const category = document.getElementById('fldCategory').value;
+      const color = document.getElementById('fldColor').value;
+      const btnLabel = document.getElementById('fldBtnLabel').value.trim();
+      const desc = document.getElementById('fldDesc').value.trim();
+      const href = document.getElementById('fldHref').value.trim();
+      const status = document.getElementById('fldStatus').value;
+      if (!name) return;
+      LKPD.addFolder(selectedFolderMeeting, { name, category, color, btnLabel, desc, href, status });
+      document.getElementById('fldName').value = '';
+      document.getElementById('fldBtnLabel').value = '';
+      document.getElementById('fldDesc').value = '';
+      document.getElementById('fldHref').value = '';
+      LKPD.toast(`Kartu "${name}" ditambahkan ke Pertemuan ${selectedFolderMeeting}!`);
+    });
+
+    document.getElementById('btnJumpNewFolder').addEventListener('click', () => {
+      switchToFolders(selectedMatMeeting);
+    });
+
+    // Materials Tab
+    const matType = document.getElementById('matType');
+    const matFieldDoc = document.getElementById('matFieldDoc');
+    const matFieldText = document.getElementById('matFieldText');
+    const matContentLabel = document.getElementById('matContentLabel');
+    const matFieldUrl = document.getElementById('matFieldUrl');
+    const matFieldFile = document.getElementById('matFieldFile');
+    const matUrlLabel = document.getElementById('matUrlLabel');
+    const matFileHint = document.getElementById('matFileHint');
+    const matDocDrop = document.getElementById('matDocDrop');
+    const matDocFile = document.getElementById('matDocFile');
+    const matDocSelected = document.getElementById('matDocSelected');
+
+    function syncMatFields() {
+      const t = matType.value;
+      matFieldDoc.style.display = t === 'file' ? 'block' : 'none';
+      matFieldText.style.display = (t === 'text' || t === 'link' || t === 'file') ? 'block' : 'none';
+      matContentLabel.textContent = t === 'file' ? 'Keterangan / Petunjuk File (opsional)' : 'Isi Materi / Catatan Belajar';
+      matFieldUrl.style.display = (t === 'image' || t === 'link' || t === 'file') ? 'block' : 'none';
+      matFieldFile.style.display = t === 'image' ? 'block' : 'none';
+      matUrlLabel.textContent = t === 'image'
+        ? 'URL / Nama File Gambar (opsional jika upload)'
+        : t === 'file'
+          ? 'Atau URL / Nama File Lokal di Folder Pertemuan (opsional jika upload)'
+          : 'URL Tautan atau Kode Embed <iframe> (Canva / YouTube / Google Drive / Docs / Slides / PDF)';
+      const prevUrlBtn = document.getElementById('btnPreviewDraftUrl');
+      if (prevUrlBtn) prevUrlBtn.style.display = t === 'link' ? 'inline-flex' : 'none';
+    }
+    document.getElementById('btnPreviewDraftUrl').addEventListener('click', () => {
+      const url = document.getElementById('matUrl').value.trim();
+      if (!url) { LKPD.toast('Masukkan URL tautan terlebih dahulu.'); return; }
+      LKPD.openLinkPreview({
+        title: document.getElementById('matTitle').value.trim() || 'Preview Tautan',
+        url,
+        content: document.getElementById('matContent').value.trim()
+      });
+    });
+    matType.addEventListener('change', syncMatFields);
+    syncMatFields();
+
+    function applySelectedDoc(file) {
+      if (!file) {
+        pendingDocFile = null;
+        matDocSelected.classList.remove('show');
+        return;
+      }
+      pendingDocFile = file;
+      const ext = LKPD.files.getExt(file.name);
+      const kind = LKPD.files.detectKind(file.type, file.name);
+      const chip = document.getElementById('matDocChip');
+      chip.textContent = ext;
+      chip.className = `file-type-chip ${LKPD.files.badgeClass(kind)}`;
+      document.getElementById('matDocName').textContent = file.name;
+      const labels = {
+        pdf: 'Preview PDF langsung tanpa unduh',
+        pptx: 'Preview slide deck langsung tanpa unduh',
+        docx: 'Preview halaman dokumen langsung tanpa unduh',
+        xlsx: 'Preview tabel spreadsheet langsung tanpa unduh',
+        csv: 'Preview tabel CSV langsung tanpa unduh',
+        md: 'Preview dokumen Markdown langsung tanpa unduh',
+        html: 'Preview halaman aman / kode sumber',
+        zip: 'Preview daftar isi arsip ZIP',
+        ppt: 'Format lama (.ppt) — disarankan simpan sebagai .pptx/.pdf untuk preview offline',
+        doc: 'Format lama (.doc) — disarankan simpan sebagai .docx/.pdf untuk preview offline',
+        xls: 'Format lama (.xls) — disarankan simpan sebagai .xlsx/.pdf untuk preview offline'
+      };
+      const previewInfo = labels[kind] || (kind === 'download' ? 'Siap diunduh siswa' : `Bisa dipreview langsung (${kind.toUpperCase()})`);
+      document.getElementById('matDocMeta').textContent = `${LKPD.files.formatBytes(file.size)} • ${previewInfo}`;
+      matDocSelected.classList.add('show');
+      const titleInput = document.getElementById('matTitle');
+      if (!titleInput.value.trim()) {
+        titleInput.value = file.name.replace(/\.[^.]+$/, '');
+      }
+    }
+
+    matDocDrop.addEventListener('click', () => matDocFile.click());
+    matDocDrop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); matDocFile.click(); } });
+    matDocDrop.addEventListener('dragover', (e) => { e.preventDefault(); matDocDrop.classList.add('dragover'); });
+    matDocDrop.addEventListener('dragleave', () => matDocDrop.classList.remove('dragover'));
+    matDocDrop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      matDocDrop.classList.remove('dragover');
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) applySelectedDoc(f);
+    });
+    matDocFile.addEventListener('change', (e) => applySelectedDoc(e.target.files && e.target.files[0]));
+    document.getElementById('btnClearDraftFile').addEventListener('click', () => {
+      matDocFile.value = '';
+      applySelectedDoc(null);
+    });
+    document.getElementById('btnPreviewDraftFile').addEventListener('click', () => {
+      if (!pendingDocFile) return;
+      LKPD.openFilePreview({
+        title: document.getElementById('matTitle').value.trim() || pendingDocFile.name,
+        fileName: pendingDocFile.name,
+        fileMime: pendingDocFile.type,
+        fileSize: pendingDocFile.size,
+        fileBlob: pendingDocFile
+      });
+    });
+
+    document.getElementById('matFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) { pendingImageDataUrl = ''; matFileHint.textContent = ''; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingImageDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          const kb = Math.round((pendingImageDataUrl.length * 0.75) / 1024);
+          matFileHint.textContent = `Siap disimpan: ${file.name} (~${kb} KB setelah kompresi)`;
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function renderMaterialsTab() {
+      const cfg = LKPD.getCourseConfig();
+      const sel = document.getElementById('matMeetingSelect');
+      if (selectedMatMeeting > cfg.meetings.length) selectedMatMeeting = cfg.meetings.length;
+      sel.innerHTML = cfg.meetings.map((m) =>
+        `<option value="${m.num}" ${Number(m.num) === Number(selectedMatMeeting) ? 'selected' : ''}>Pertemuan ${m.num}: ${esc(m.title)}</option>`
+      ).join('');
+      const cur = LKPD.getMeeting(selectedMatMeeting);
+      const folders = (cur && Array.isArray(cur.folders)) ? cur.folders : [];
+      const folderMap = new Map(folders.map((f) => [f.id, f]));
+
+      // Populate folder selector in Input Materi form (auto-select Materi folder if none chosen)
+      const fldSel = document.getElementById('matFolderSelect');
+      if (selectedMatFolder && !folderMap.has(selectedMatFolder)) selectedMatFolder = '';
+      if (!selectedMatFolder) {
+        const defMateri = folders.find((f) => f.category === 'materi');
+        if (defMateri) selectedMatFolder = defMateri.id;
+      }
+      fldSel.innerHTML = `<option value="">— Tanpa Folder (Materi Umum) —</option>` +
+        folders.map((f) => {
+          const meta = LKPD.getFolderMeta(f.category);
+          return `<option value="${escAttr(f.id)}" ${selectedMatFolder === f.id ? 'selected' : ''}>[${esc(meta.label)}] ${esc(f.name)}</option>`;
+        }).join('');
+
+      // Populate filter dropdown for material list
+      const fltSel = document.getElementById('matFilterFolder');
+      if (filterMatFolder !== 'all' && filterMatFolder !== '__unfiled__' && !folderMap.has(filterMatFolder)) filterMatFolder = 'all';
+      fltSel.innerHTML = `<option value="all" ${filterMatFolder === 'all' ? 'selected' : ''}>Semua Folder</option>` +
+        folders.map((f) => `<option value="${escAttr(f.id)}" ${filterMatFolder === f.id ? 'selected' : ''}>${esc(f.name)}</option>`).join('') +
+        `<option value="__unfiled__" ${filterMatFolder === '__unfiled__' ? 'selected' : ''}>Tanpa Folder</option>`;
+
+      document.getElementById('matListTitle').textContent = `Daftar Materi Pertemuan ${selectedMatMeeting}: ${cur ? cur.title : ''}`;
+      const openFldBtn = document.getElementById('btnOpenSelectedFolder');
+      if (openFldBtn) {
+        const targetFid = (filterMatFolder !== 'all' && filterMatFolder !== '__unfiled__')
+          ? filterMatFolder
+          : (selectedMatFolder || (folders[0] && folders[0].id) || '');
+        openFldBtn.style.display = targetFid ? 'inline-flex' : 'none';
+        if (targetFid) openFldBtn.href = LKPD.getFolderHref(selectedMatMeeting, targetFid, '');
+      }
+      const rawList = (cur && cur.materials) ? cur.materials : [];
+      const list = rawList.filter((im) => {
+        if (filterMatFolder === 'all') return true;
+        if (filterMatFolder === '__unfiled__') return !im.folderId || !folderMap.has(im.folderId);
+        return im.folderId === filterMatFolder;
+      });
+      const container = document.getElementById('matListContainer');
+      if (!list.length) {
+        container.innerHTML = '<div class="todo-empty">Belum ada materi pada pilihan ini. Gunakan form di atas untuk menambahkan materi baru.</div>';
+        return;
+      }
+      container.innerHTML = list.map((im) => {
+        let thumbHtml = '';
+        if (im.type === 'image') {
+          const isAbs = /^(https?:|data:|\/)/i.test(im.url);
+          const src = isAbs ? im.url : `PERTEMUAN%20${selectedMatMeeting}/${encodeURI(im.url)}`;
+          thumbHtml = `<img src="${escAttr(src)}" class="mat-admin-thumb" alt="">`;
+        } else if (im.type === 'file') {
+          const fn = im.fileName || im.url || im.title;
+          const ext = LKPD.files.getExt(fn);
+          const kind = LKPD.files.detectKind(im.fileMime, fn);
+          thumbHtml = `<span class="file-type-chip ${LKPD.files.badgeClass(kind)}">${esc(ext)}</span>`;
+        } else if (im.type === 'link') {
+          const info = LKPD.buildLinkEmbedInfo(im.url);
+          thumbHtml = `<span class="file-type-chip ${info.badgeClass}">${esc(info.badge)}</span>`;
+        }
+        const fld = im.folderId ? folderMap.get(im.folderId) : null;
+        const fldBadge = fld
+          ? `<span class="sf-cat-badge ${LKPD.getFolderMeta(fld.category).badgeClass}" style="margin-left:5px;">${esc(fld.name)}</span>`
+          : `<span class="mat-admin-badge" style="margin-left:5px; background:var(--bg-subtle); color:var(--ink-muted);">Umum</span>`;
+        const visBadge = im.hidden
+          ? `<span class="vis-badge vis-badge-hide" style="margin-left:5px;">Tersembunyi</span>`
+          : `<span class="vis-badge vis-badge-show" style="margin-left:5px;">Tampil</span>`;
+        const subDesc = im.type === 'file'
+          ? [im.fileName || im.url, LKPD.files.formatBytes(im.fileSize), im.content].filter(Boolean).join(' • ')
+          : (im.content || (im.url && im.url.startsWith('data:') ? 'Gambar terunggah (tersimpan lokal)' : im.url));
+        return `
+          <div class="mat-admin-item ${im.hidden ? 'is-hidden-mat' : ''}">
+            <div class="mat-admin-left">
+              ${thumbHtml}
+              <div style="min-width:0;">
+                <span class="mat-admin-badge">${esc(im.type)}</span>${fldBadge}${visBadge}
+                <div style="font-weight:700; font-size:13.5px;">${esc(im.title)}</div>
+                <div style="font-size:12px; color:var(--ink-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:480px;">
+                  ${esc(subDesc)}
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">
+              <button type="button" class="btn btn-sm btn-vis ${im.hidden ? 'is-hidden' : ''}" data-vis-mat="${im.id}" title="${im.hidden ? 'Tampilkan ke siswa' : 'Sembunyikan dari siswa'}">
+                ${LKPD._eyeIcon(im.hidden)}<span>${im.hidden ? 'Tampilkan' : 'Sembunyikan'}</span>
+              </button>
+              ${(im.type === 'file' || im.type === 'link') ? `<button type="button" class="btn btn-sm btn-soft" data-prev-mat="${im.id}">Preview</button>` : ''}
+              <button type="button" class="btn btn-sm btn-danger-ghost" data-del-mat="${im.id}" style="border:1px solid var(--danger-border);">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-vis-mat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nowHidden = LKPD.toggleMaterialVisibility(selectedMatMeeting, btn.dataset.visMat);
+          if (nowHidden === null) return;
+          LKPD.toast(nowHidden ? 'Item disembunyikan dari siswa.' : 'Item ditampilkan ke siswa.');
+        });
+      });
+
+      container.querySelectorAll('[data-prev-mat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rec = list.find((x) => x.id === btn.dataset.prevMat);
+          if (!rec) return;
+          if (rec.type === 'link') LKPD.openLinkPreview(rec);
+          else LKPD.openFilePreview(rec, `PERTEMUAN%20${selectedMatMeeting}/`);
+        });
+      });
+
+      container.querySelectorAll('[data-del-mat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!confirm('Hapus materi ini?')) return;
+          LKPD.deleteMaterial(selectedMatMeeting, btn.dataset.delMat);
+          LKPD.toast('Materi dihapus.');
+        });
+      });
+    }
+
+    document.getElementById('matMeetingSelect').addEventListener('change', (e) => {
+      selectedMatMeeting = Number(e.target.value);
+      selectedMatFolder = '';
+      filterMatFolder = 'all';
+      renderMaterialsTab();
+    });
+    document.getElementById('matFolderSelect').addEventListener('change', (e) => {
+      selectedMatFolder = e.target.value;
+    });
+    document.getElementById('matFilterFolder').addEventListener('change', (e) => {
+      filterMatFolder = e.target.value;
+      renderMaterialsTab();
+    });
+    document.getElementById('btnShowAllMat').addEventListener('click', () => {
+      const n = LKPD.setFolderItemsVisibility(selectedMatMeeting, filterMatFolder, false);
+      LKPD.toast(n > 0 ? `${n} item ditampilkan ke siswa.` : 'Semua item pada filter ini sudah tampil.');
+    });
+    document.getElementById('btnHideAllMat').addEventListener('click', () => {
+      const n = LKPD.setFolderItemsVisibility(selectedMatMeeting, filterMatFolder, true);
+      LKPD.toast(n > 0 ? `${n} item disembunyikan dari siswa.` : 'Semua item pada filter ini sudah tersembunyi.');
+    });
+
+    document.getElementById('materialForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('matTitle').value.trim();
+      const type = matType.value;
+      const folderId = document.getElementById('matFolderSelect').value || '';
+      const content = document.getElementById('matContent').value.trim();
+      const rawUrl = document.getElementById('matUrl').value.trim();
+      if (!title) return;
+
+      if (type === 'file') {
+        if (!pendingDocFile && !rawUrl) {
+          LKPD.toast('Pilih file untuk diunggah atau isi URL file terlebih dahulu.');
+          return;
+        }
+        let payload = { title, folderId, type: 'file', content, url: rawUrl };
+        if (pendingDocFile) {
+          const fileId = `f_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          try {
+            await LKPD.files.save(fileId, pendingDocFile, {
+              name: pendingDocFile.name,
+              mime: pendingDocFile.type,
+              size: pendingDocFile.size
+            });
+            payload = {
+              title,
+              folderId,
+              type: 'file',
+              content,
+              url: '',
+              fileId,
+              fileName: pendingDocFile.name,
+              fileMime: pendingDocFile.type || 'application/octet-stream',
+              fileSize: pendingDocFile.size
+            };
+          } catch (err) {
+            LKPD.toast(`Gagal menyimpan file: ${err.message}`);
+            return;
+          }
+        } else {
+          payload.fileName = rawUrl.split('/').pop().split('?')[0] || title;
+        }
+        LKPD.addMaterial(selectedMatMeeting, payload);
+        document.getElementById('matTitle').value = '';
+        document.getElementById('matContent').value = '';
+        document.getElementById('matUrl').value = '';
+        matDocFile.value = '';
+        applySelectedDoc(null);
+        LKPD.toast(`File materi ditambahkan ke Pertemuan ${selectedMatMeeting}!`);
+        return;
+      }
+
+      const url = type === 'image' ? (pendingImageDataUrl || rawUrl) : rawUrl;
+      if (type === 'image' && !url) { LKPD.toast('Upload gambar atau isi URL gambar terlebih dahulu.'); return; }
+      if (type === 'link' && !url) { LKPD.toast('Masukkan URL tautan terlebih dahulu.'); return; }
+      if (type === 'text' && !content) { LKPD.toast('Isi teks materi tidak boleh kosong.'); return; }
+
+      const ok = LKPD.addMaterial(selectedMatMeeting, { title, folderId, type, url, content });
+      if (!ok) {
+        LKPD.toast('Gagal menyimpan (kapasitas penyimpanan browser penuh).');
+        return;
+      }
+      document.getElementById('matTitle').value = '';
+      document.getElementById('matContent').value = '';
+      document.getElementById('matUrl').value = '';
+      document.getElementById('matFile').value = '';
+      pendingImageDataUrl = '';
+      matFileHint.textContent = '';
+      LKPD.toast(`Materi ditambahkan ke Pertemuan ${selectedMatMeeting}!`);
+    });
+
+    // Feed Moderation Tab
+    function renderFeedTab() {
+      const feed = LKPD.getFeed();
+      document.getElementById('adminFeedList').innerHTML = feed.map((item) => `
+        <div class="mat-admin-item">
+          <div class="mat-admin-left">
+            <div class="feed-avatar" style="background:${item.color || '#484d7a'};">${esc(item.initials || 'TS')}</div>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:800; color:var(--primary);">${esc(item.author)} <span style="font-weight:500; color:var(--ink-faint);">• ${esc(item.time)}</span></div>
+              <div style="font-size:13px; color:var(--ink-secondary);">${esc(item.text)}</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger-ghost" data-del-feed="${item.id}" style="border:1px solid var(--danger-border);">Hapus</button>
+        </div>
+      `).join('') || '<div class="todo-empty">Tidak ada pesan di Sapa &amp; Catatan.</div>';
+
+      document.querySelectorAll('[data-del-feed]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          LKPD.deleteFeedPost(btn.dataset.delFeed);
+          LKPD.toast('Pesan dihapus.');
+        });
+      });
+    }
+
+    document.getElementById('announceForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const author = document.getElementById('annAuthor').value.trim() || 'GURU INFORMATIKA';
+      const color = document.getElementById('annColor').value;
+      const text = document.getElementById('annText').value;
+      if (LKPD.addFeedPost(text, author, color)) {
+        document.getElementById('annText').value = '';
+        LKPD.toast('Pengumuman dipublikasikan ke dashboard siswa!');
+      }
+    });
+
+    // Settings Tab
+    function renderSettingsTab() {
+      const cfg = LKPD.getCourseConfig();
+      document.getElementById('setCourseTitle').value = cfg.courseTitle || '';
+      document.getElementById('setSemesterInfo').value = cfg.semesterInfo || '';
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cfg = LKPD.getCourseConfig();
+      cfg.courseTitle = document.getElementById('setCourseTitle').value.trim() || 'LKPD Digital • Kelas 8 Semester 2';
+      cfg.semesterInfo = document.getElementById('setSemesterInfo').value.trim();
+      LKPD.saveCourseConfig(cfg);
+      LKPD.toast('Pengaturan portal disimpan!');
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        courseConfig: LKPD.getCourseConfig(),
+        feed: LKPD.getFeed()
+      };
+      LKPD.downloadText('backup-lms-telkom-k8-s2.json', JSON.stringify(payload, null, 2));
+    });
+
+    document.getElementById('importJsonFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.courseConfig && Array.isArray(parsed.courseConfig.meetings)) {
+            LKPD.saveCourseConfig(parsed.courseConfig);
+          }
+          if (Array.isArray(parsed.feed)) {
+            LKPD.write(LKPD.keys.feed, parsed.feed);
+          }
+          LKPD.toast('Backup JSON berhasil dipulihkan!');
+        } catch {
+          LKPD.toast('File JSON tidak valid.');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      if (!confirm('Kembalikan daftar pertemuan & materi ke pengaturan awal (14 pertemuan)?')) return;
+      LKPD.resetCourseConfig();
+      selectedMatMeeting = 1;
+      selectedFolderMeeting = 1;
+      selectedMatFolder = '';
+      filterMatFolder = 'all';
+      LKPD.toast('Pengaturan awal dipulihkan.');
+    });
+
+    function refreshAll() {
+      renderKpis();
+      renderMeetingsTab();
+      renderFoldersTab();
+      renderMaterialsTab();
+      renderFeedTab();
+      renderSettingsTab();
+    }
+
+    refreshAll();
+    window.addEventListener('lkpd:updated', () => {
+      renderKpis();
+      renderFoldersTab();
+      renderMaterialsTab();
+      renderFeedTab();
+      renderSettingsTab();
+    });
+  </script>
+</body>
+</html>

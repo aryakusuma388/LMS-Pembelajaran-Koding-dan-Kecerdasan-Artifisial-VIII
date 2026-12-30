@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMP TELKOM MAKASSAR • Portal LKPD Digital (Kelas 8 Semester 2)</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-base="" data-active="dashboard" data-theme="indigo" data-crumb="Beranda">
+  <main class="lms-page">
+    <div class="bento-grid">
+
+      <!-- 1. TOP-LEFT: Ringkasan LKPD (Mirrors Jurnal Mengajar) -->
+      <section class="d-card area-stats">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h3l5 4V6L6 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            </span>
+            <span>Ringkasan LKPD</span>
+          </div>
+          <div class="d-head-actions">
+            <select id="id_kelas" class="d-pill-select" aria-label="Pilih Kelas">
+              <option value="">Pilih Kelas</option>
+              <option value="VIII-A">Kelas 8A</option>
+              <option value="VIII-B">Kelas 8B</option>
+              <option value="VIII-C">Kelas 8C</option>
+              <option value="VIII-D">Kelas 8D</option>
+              <option value="VIII-E">Kelas 8E</option>
+              <option value="VIII-F">Kelas 8F</option>
+              <option value="VIII-G">Kelas 8G</option>
+              <option value="VIII-H">Kelas 8H</option>
+              <option value="VIII-I">Kelas 8I</option>
+            </select>
+            <span class="d-pill-date" id="todayPill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="todayDateText">12/30/2026</span>
+              <span class="pill-x" aria-hidden="true">×</span>
+            </span>
+          </div>
+        </div>
+        <div class="d-card-body">
+          <div class="status-split">
+            <div class="status-group">
+              <div class="status-group-label">Status Pertemuan</div>
+              <div class="status-numbers-2">
+                <div class="big-stat">
+                  <strong id="statAktif">1</strong>
+                  <span>Aktif</span>
+                </div>
+                <div class="big-stat">
+                  <strong id="statSegera">13</strong>
+                  <span>Segera</span>
+                </div>
+              </div>
+            </div>
+            <div class="status-group">
+              <div class="status-group-label" id="statWorkLabel">Status Pengerjaan</div>
+              <div class="status-numbers-3">
+                <div class="big-stat">
+                  <strong id="statBelum">4</strong>
+                  <span>Belum</span>
+                </div>
+                <div class="big-stat">
+                  <strong id="statDraft">0</strong>
+                  <span>Draft</span>
+                </div>
+                <div class="big-stat">
+                  <strong id="statSimpan">0</strong>
+                  <span>Selesai</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TOP-MIDDLE: Capaian Belajar (Mirrors Guru Terbaik) -->
+      <section class="d-card area-best">
+        <div class="best-card">
+          <div class="best-card-info">
+            <h3 id="bestTitle">Capaian Terbaik</h3>
+            <p id="bestSub">Mulai Pertemuan 1 untuk meraih skor</p>
+            <div style="margin-top:12px;">
+              <a href="PERTEMUAN%201/index.html" id="bestCta" class="btn btn-sm btn-primary">Mulai Belajar →</a>
+            </div>
+          </div>
+          <div class="best-card-badge" aria-label="Persentase capaian">
+            <div>
+              <strong id="bestPct">0%</strong>
+              <span id="bestBadgeLbl">P1</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RIGHT FULL-HEIGHT: Catatan & Diskusi (Mirrors Sapa Guru) -->
+      <aside class="d-card area-feed">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h3l5 4V6L6 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            </span>
+            <span>Sapa &amp; Catatan</span>
+          </div>
+          <div class="d-head-actions">
+            <button type="button" class="d-icon-action" id="btnRefreshFeed" title="Muat ulang catatan">↻</button>
+            <button type="button" class="d-icon-action" id="btnProfileQuick" title="Tulis catatan baru">✎</button>
+          </div>
+        </div>
+        <div class="feed-list" id="feedList" aria-live="polite"></div>
+        <form class="feed-composer" id="feedForm">
+          <input type="text" id="feedInput" placeholder="Ketik sesuatu ..." autocomplete="off">
+          <button type="submit" class="feed-send-btn" title="Kirim catatan" aria-label="Kirim">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </form>
+      </aside>
+
+      <!-- 4. MIDDLE-LEFT: Daftar 14 Pertemuan (Mirrors Aplikasi Icon Tiles) -->
+      <section class="d-card area-apps">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h3l5 4V6L6 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            </span>
+            <span>Daftar Pertemuan (<span id="tileTotalCount">14</span> Modul)</span>
+          </div>
+          <div class="d-head-actions">
+            <div class="mini-tabs" role="tablist" aria-label="Filter pertemuan">
+              <button type="button" class="mini-tab active" data-filter="all">Semua</button>
+              <button type="button" class="mini-tab" data-filter="active">Aktif</button>
+              <button type="button" class="mini-tab" data-filter="upcoming">Segera</button>
+            </div>
+          </div>
+        </div>
+        <div class="d-card-body">
+          <div class="app-tiles-grid" id="meetingTiles"></div>
+        </div>
+      </section>
+
+      <!-- 5. MIDDLE-MIDDLE: Materi Utama (Mirrors News Card) -->
+      <section class="d-card area-news">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h3l5 4V6L6 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            </span>
+            <span>Materi Utama</span>
+          </div>
+          <div class="d-head-actions">
+            <a href="folder.html?p=1&f=p1_f_materi" class="d-icon-action" title="Buka folder materi">⤢</a>
+          </div>
+        </div>
+        <a href="PERTEMUAN%201/index.html" class="d-card-body" style="display:block;">
+          <img src="PERTEMUAN%201/WhatsApp%20Image%202026-12-26%20at%2021.55.58.jpeg" alt="Materi Pertemuan 1" class="news-thumb">
+          <h3 class="news-title" id="newsTitle">A. Kecerdasan Artifisial (AI) — Pengertian &amp; Sejarah</h3>
+          <p class="news-excerpt" id="newsExcerpt">
+            Pelajari pengertian AI, tokoh Alan Turing &amp; John McCarthy (1956), Tabel 3.1 perbedaan AI vs manusia, serta 4 tahapan cara kerja AI.
+          </p>
+          <div class="news-meta">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="newsMeta">Pertemuan 1 • 5 Materi • 3 Subfolder LKPD</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- 6. BOTTOM-LEFT: Aktivitas Pertemuan 1 (Mirrors Jadwal Mengajar Hari Ini) -->
+      <section class="d-card area-schedule">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h3l5 4V6L6 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            </span>
+            <span>Aktivitas Pertemuan Aktif</span>
+          </div>
+          <div class="d-head-actions">
+            <a href="PERTEMUAN%201/LKPD/index.html" class="btn btn-sm" style="padding:4px 10px; font-size:11.5px;">Folder LKPD</a>
+          </div>
+        </div>
+        <div class="d-card-body">
+          <div class="schedule-list" id="scheduleList"></div>
+        </div>
+      </section>
+
+      <!-- 7. BOTTOM-MIDDLE: To Do List (Matches screenshot To Do List) -->
+      <section class="d-card area-todo">
+        <div class="d-card-head">
+          <div class="d-card-title">
+            <span class="d-head-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h3l5 4V6L6 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            </span>
+            <span>To Do List</span>
+          </div>
+          <div class="d-head-actions">
+            <button type="button" class="d-add-btn" id="btnAddTodo" title="Tambah target belajar">+</button>
+          </div>
+        </div>
+        <div class="d-card-body">
+          <div class="todo-tabs" role="tablist" aria-label="Filter To Do">
+            <button type="button" class="todo-tab active" data-todo="todo">To Do</button>
+            <button type="button" class="todo-tab" data-todo="doing">Doing</button>
+            <button type="button" class="todo-tab" data-todo="done">Done</button>
+          </div>
+          <div class="todo-list" id="todoList"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/lms-shell.js"></script>
+  <script>
+    // Set live formatted date matching screenshot MM/DD/YYYY
+    (function () {
+      const now = new Date();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      document.getElementById('todayDateText').textContent = `${mm}/${dd}/${yyyy}`;
+    })();
+
+    const TILE_ICONS = [
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="11.5" r="1"/><circle cx="14.5" cy="11.5" r="1"/></svg>',
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/></svg>'
+    ];
+
+    let tileFilter = 'all';
+    let todoFilter = 'todo';
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function getVisibleMeetings() {
+      const cfg = LKPD.getCourseConfig();
+      return cfg.meetings
+        .filter((m) => m.status !== 'hidden')
+        .map((m) => ({
+          num: m.num,
+          label: `PERTEMUAN ${m.num}`,
+          title: m.title,
+          sub: m.shortLabel || (m.status === 'active' ? 'Aktif' : 'Segera'),
+          desc: m.desc,
+          status: m.status,
+          matCount: (m.materials && m.materials.length) || 0,
+          href: LKPD.getMeetingHref(m.num, ''),
+          icon: m.num === 1 ? TILE_ICONS[0] : (m.num % 2 === 0 ? TILE_ICONS[1] : TILE_ICONS[2])
+        }));
+    }
+
+    function renderTiles() {
+      const visible = getVisibleMeetings();
+      document.getElementById('tileTotalCount').textContent = visible.length;
+      document.getElementById('statAktif').textContent = visible.filter((m) => m.status === 'active').length;
+      document.getElementById('statSegera').textContent = visible.filter((m) => m.status !== 'active').length;
+
+      const m1 = LKPD.getMeeting(1);
+      if (m1) {
+        const s = LKPD.getSession();
+        const isPeg = Boolean(s && s.role === 'pegawai');
+        const m1Count = (m1.materials || []).filter((x) => isPeg || !x.hidden).length;
+        document.getElementById('newsTitle').textContent = m1.title;
+        document.getElementById('newsExcerpt').textContent = m1.desc;
+        document.getElementById('newsMeta').textContent = `Pertemuan 1 • ${m1Count} Materi`;
+      }
+
+      const filtered = visible.filter((m) => tileFilter === 'all' || m.status === tileFilter);
+      if (!filtered.length) {
+        document.getElementById('meetingTiles').innerHTML = `<div class="todo-empty" style="grid-column:1 / -1;">Belum ada pertemuan pada filter ini.</div>`;
+        return;
+      }
+      const s = LKPD.getSession();
+      const isSiswa = Boolean(s && s.role === 'siswa');
+      const tilesEl = document.getElementById('meetingTiles');
+      tilesEl.innerHTML = filtered.map((m) => {
+        const isActive = m.status === 'active';
+        const mp = isActive ? LKPD.getMeetingProgress(m.num, '') : null;
+        if (!isActive && isSiswa) {
+          return `
+            <button type="button" class="app-tile is-upcoming is-locked" data-locked-tile="${m.num}" title="${escapeHtml(m.label)} — Belum dibuka oleh guru">
+              <div class="app-tile-box">
+                ${m.icon}
+                <span class="app-tile-lock-dot" title="Terkunci">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+              </div>
+              <span class="app-tile-label">${escapeHtml(m.label)}</span>
+              <span class="app-tile-sub">Segera</span>
+            </button>
+          `;
+        }
+        const dot = isActive ? `<span class="app-tile-dot" title="Aktif">${mp.totalItems > 0 && mp.pct === 100 ? '✓' : '★'}</span>` : '';
+        const subText = isActive ? `${mp.pct}% • ${m.sub}` : (m.matCount > 0 ? `${m.matCount} Materi` : m.sub);
+        return `
+          <a href="${m.href}" class="app-tile ${isActive ? 'is-active' : 'is-upcoming'}" title="${escapeHtml(m.label)} — ${escapeHtml(m.title)}">
+            <div class="app-tile-box">${m.icon}${dot}</div>
+            <span class="app-tile-label">${escapeHtml(m.label)}</span>
+            <span class="app-tile-sub">${escapeHtml(subText)}</span>
+          </a>
+        `;
+      }).join('');
+
+      tilesEl.querySelectorAll('[data-locked-tile]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          LKPD.toast(`Pertemuan ${btn.dataset.lockedTile} masih berstatus Segera dan belum dibuka oleh guru.`);
+        });
+      });
+    }
+
+    function renderStatsAndSchedule() {
+      const ap = LKPD.getActiveProgress('');
+      const next = LKPD.getNextLesson('');
+      const id = LKPD.getIdentity();
+      const s = LKPD.getSession();
+
+      document.getElementById('statWorkLabel').textContent = `Status Pengerjaan (${ap.activeCount} P. Aktif)`;
+      document.getElementById('statBelum').textContent = ap.counts.todo;
+      document.getElementById('statDraft').textContent = ap.counts.doing;
+      document.getElementById('statSimpan').textContent = ap.counts.done;
+
+      const badgeCircle = document.querySelector('.best-card-badge');
+      document.getElementById('bestPct').textContent = `${ap.overall}%`;
+      document.getElementById('bestBadgeLbl').textContent = ap.overall === 100 && ap.totalItems > 0 ? 'TUNTAS' : 'PROGRES';
+      if (badgeCircle) {
+        badgeCircle.style.background = ap.overall === 100 && ap.totalItems > 0
+          ? 'linear-gradient(145deg, #38b249 0%, #26933a 100%)'
+          : 'linear-gradient(145deg, #d95a63 0%, #c03945 100%)';
+      }
+
+      document.getElementById('bestTitle').textContent = id.kelompok || (s && s.role === 'pegawai' ? 'Progres Kelas' : 'Capaian Terbaik');
+      if (ap.activeCount === 0) {
+        document.getElementById('bestSub').textContent = 'Belum ada pertemuan aktif';
+      } else if (ap.totalItems === 0) {
+        document.getElementById('bestSub').textContent = `Belum ada aktivitas di ${ap.activeCount} pertemuan aktif`;
+      } else if (ap.overall === 100) {
+        document.getElementById('bestSub').textContent = `Luar biasa! ${ap.activeCount} pertemuan aktif tuntas`;
+      } else if (ap.counts.done > 0 || ap.counts.doing > 0) {
+        document.getElementById('bestSub').textContent = `${ap.counts.done}/${ap.totalItems} aktivitas selesai (${ap.activeCount} P. aktif)`;
+      } else {
+        document.getElementById('bestSub').textContent = `Belum ada aktivitas selesai di ${ap.activeCount} P. aktif`;
+      }
+
+      document.getElementById('bestCta').textContent = `${next.label} →`;
+      document.getElementById('bestCta').href = next.href;
+
+      const pill = (st) => {
+        if (st === 'done') return '<span class="pill-status pill-done">Done</span>';
+        if (st === 'doing') return '<span class="pill-status pill-doing">Doing</span>';
+        return '<span class="pill-status pill-todo">To Do</span>';
+      };
+      const schedEl = document.getElementById('scheduleList');
+      if (!ap.items.length) {
+        schedEl.innerHTML = '<div class="todo-empty">Belum ada aktivitas pada pertemuan yang aktif.</div>';
+      } else {
+        schedEl.innerHTML = ap.items.map((a) => `
+          <a href="${a.href}" class="schedule-item">
+            <div class="schedule-item-info">
+              <strong>${ap.activeCount > 1 ? `[P${a.meetingNum}] ` : ''}${escapeHtml(a.title)}</strong>
+              <span>${escapeHtml(a.sub)}</span>
+            </div>
+            ${pill(a.status)}
+          </a>
+        `).join('');
+      }
+    }
+
+    function renderTodo() {
+      const ap = LKPD.getActiveProgress('');
+      const autoItems = ap.items.map((it) => ({
+        id: `auto_${it.meetingNum}_${it.id}`,
+        title: ap.activeCount > 1 ? `[P${it.meetingNum}] ${it.shortName}` : it.shortName,
+        status: it.status,
+        href: it.href,
+        auto: true
+      }));
+      const custom = LKPD.getTodos().map((t) => Object.assign({ auto: false }, t));
+      const all = [...custom, ...autoItems].filter((it) => it.status === todoFilter);
+      const container = document.getElementById('todoList');
+      if (!all.length) {
+        container.innerHTML = `<div class="todo-empty">Belum ada tugas pada kategori "${todoFilter === 'todo' ? 'To Do' : todoFilter === 'doing' ? 'Doing' : 'Done'}".</div>`;
+        return;
+      }
+      container.innerHTML = all.map((it) => {
+        if (it.auto) {
+          return `
+            <a href="${it.href}" class="todo-row">
+              <div class="todo-row-main">
+                <span class="status-dot ${it.status === 'done' ? 'done' : it.status === 'doing' ? 'doing' : ''}">${it.status === 'done' ? '✓' : '●'}</span>
+                <strong>${escapeHtml(it.title)}</strong>
+              </div>
+              <span style="font-size:11.5px; color:var(--primary); font-weight:700;">Buka →</span>
+            </a>
+          `;
+        }
+        return `
+          <div class="todo-row">
+            <button type="button" class="todo-row-main" data-cycle="${it.id}" style="border:none; background:transparent; cursor:pointer; padding:0; text-align:left;">
+              <span class="status-dot ${it.status === 'done' ? 'done' : it.status === 'doing' ? 'doing' : ''}">${it.status === 'done' ? '✓' : '●'}</span>
+              <strong>${escapeHtml(it.title)}</strong>
+            </button>
+            <button type="button" class="d-icon-action" data-del="${it.id}" title="Hapus" style="color:var(--ink-muted); font-size:12px;">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-cycle]').forEach((b) => {
+        b.addEventListener('click', () => LKPD.cycleTodo(b.dataset.cycle));
+      });
+      container.querySelectorAll('[data-del]').forEach((b) => {
+        b.addEventListener('click', () => LKPD.deleteTodo(b.dataset.del));
+      });
+    }
+
+    function renderFeed() {
+      const feed = LKPD.getFeed();
+      const el = document.getElementById('feedList');
+      const heartSvg = (filled) => filled
+        ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+        : '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" opacity="0.55" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+      const clockSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" opacity="0.6" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 11h-4a1 1 0 0 1 0-2h2V7a1 1 0 0 1 2 0z"/></svg>';
+
+      el.innerHTML = feed.map((item) => `
+        <article class="feed-item">
+          <div class="feed-head">
+            <div class="feed-avatar" style="background:${item.color || '#484d7a'};">${escapeHtml(item.initials || 'TS')}</div>
+            <div class="feed-author">${escapeHtml(item.author)}</div>
+          </div>
+          <p class="feed-msg">${escapeHtml(item.text)}</p>
+          <div class="feed-foot">
+            <button type="button" class="like-btn ${item.liked ? 'liked' : ''}" data-like="${item.id}">
+              ${heartSvg(item.liked)}
+              <span>${item.likes || 0} orang suka</span>
+            </button>
+            <span class="feed-time">${clockSvg}<span>${escapeHtml(item.time || 'Baru saja')}</span></span>
+          </div>
+        </article>
+      `).join('');
+
+      el.querySelectorAll('[data-like]').forEach((btn) => {
+        btn.addEventListener('click', () => LKPD.toggleFeedLike(btn.dataset.like));
+      });
+    }
+
+    // Bind controls
+    document.querySelectorAll('.mini-tab[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mini-tab[data-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        tileFilter = btn.dataset.filter;
+        renderTiles();
+      });
+    });
+
+    document.querySelectorAll('.todo-tab[data-todo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.todo-tab[data-todo]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        todoFilter = btn.dataset.todo;
+        renderTodo();
+      });
+    });
+
+    document.getElementById('btnAddTodo').addEventListener('click', () => {
+      const title = prompt('Tambahkan catatan / target belajar baru:');
+      if (title && LKPD.addTodo(title)) {
+        todoFilter = 'todo';
+        document.querySelectorAll('.todo-tab').forEach((b) => b.classList.toggle('active', b.dataset.todo === 'todo'));
+        LKPD.toast('Target ditambahkan ke To Do List!');
+      }
+    });
+
+    document.getElementById('feedForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('feedInput');
+      if (LKPD.addFeedPost(inp.value)) {
+        inp.value = '';
+        LKPD.toast('Catatan dikirim!');
+      }
+    });
+
+    document.getElementById('btnRefreshFeed').addEventListener('click', () => {
+      renderFeed();
+      LKPD.toast('Catatan diperbarui.');
+    });
+
+    document.getElementById('btnProfileQuick').addEventListener('click', () => {
+      const inp = document.getElementById('feedInput');
+      if (inp) inp.focus();
+    });
+
+    function refreshAll() {
+      renderTiles();
+      renderStatsAndSchedule();
+      renderTodo();
+      renderFeed();
+    }
+
+    LKPD.bindIdentity();
+    refreshAll();
+    window.addEventListener('lkpd:updated', refreshAll);
+
+    // Show notice if Siswa was redirected from a locked "Segera" meeting URL
+    try {
+      const notice = sessionStorage.getItem('lkpd_locked_notice');
+      if (notice) {
+        sessionStorage.removeItem('lkpd_locked_notice');
+        LKPD.toast(notice);
+      }
+    } catch {}
+  </script>
+</body>
+</html>
