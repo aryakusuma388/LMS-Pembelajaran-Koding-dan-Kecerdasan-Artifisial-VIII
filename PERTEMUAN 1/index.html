@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul 1: Kecerdasan Artifisial • Telkom Learn LMS</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-base="../" data-active="p1" data-theme="indigo" data-crumb="Pertemuan 1: Kecerdasan Artifisial">
+  <main class="lms-page">
+    <!-- Module Header -->
+    <section class="lms-hero">
+      <div class="lms-hero-info">
+        <div class="lms-hero-eyebrow">Modul 01 • Pertemuan 1</div>
+        <h1>A. Kecerdasan Artifisial (AI)</h1>
+        <p>
+          Pahami konsep dasar AI, sejarah perkembangan (Alan Turing &amp; John McCarthy), perbedaan
+          AI vs manusia, serta 4 tahap cara kerja AI. Ikuti urutan aktivitas di bawah ini.
+        </p>
+      </div>
+      <div class="lms-hero-cta">
+        <a href="LKPD/LKPD%201%20-%20Detektif%20AI/index.html" id="p1Cta" class="btn btn-white btn-lg">Mulai LKPD 1 →</a>
+        <div style="width:200px;">
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:4px;">
+            <span>Progres Modul</span>
+            <span id="p1PctText">0%</span>
+          </div>
+          <div class="progress-bar" style="background:rgba(255,255,255,0.25);">
+            <div class="progress-fill" id="p1PctBar" style="background:#fff;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Sequence (Dynamic Folder Cards Managed by Pegawai) -->
+    <section class="lesson-list" id="p1LessonList" aria-label="Urutan aktivitas Pertemuan 1"></section>
+
+    <!-- Unfiled items only (all folder-assigned files live inside their own folder page) -->
+    <section class="panel" id="materi" style="display:none;">
+      <div class="panel-head">
+        <div>
+          <h2>File Umum (Belum Masuk Folder)</h2>
+          <p>File yang belum dikelompokkan ke folder tertentu.</p>
+        </div>
+      </div>
+      <div id="p1MaterialsHost"></div>
+    </section>
+
+    <div class="player-nav">
+      <a href="../index.html" class="btn btn-sm">← Beranda Kursus</a>
+      <a href="LKPD/index.html" class="btn btn-sm btn-ghost">📂 Lihat Folder LKPD</a>
+      <a href="../PERTEMUAN%202/index.html" class="btn btn-sm">Pertemuan 2 →</a>
+    </div>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script src="../assets/lms-shell.js"></script>
+  <script>
+    function renderP1() {
+      const p = LKPD.getP1Progress();
+      const next = LKPD.getNextLesson('../');
+      document.getElementById('p1Cta').textContent = `${next.label} →`;
+      document.getElementById('p1Cta').href = next.href;
+      document.getElementById('p1PctText').textContent = `${p.overall}%`;
+      document.getElementById('p1PctBar').style.width = `${p.overall}%`;
+
+      LKPD.renderMeetingLessonCards(1, 'p1LessonList', 'p1MaterialsHost', '../');
+      LKPD.renderMeetingMaterials(1, 'p1MaterialsHost', '', 'materi');
+      const m1 = LKPD.getMeeting(1);
+      if (m1) {
+        const h1 = document.querySelector('.lms-hero h1');
+        const hp = document.querySelector('.lms-hero p');
+        if (h1) h1.textContent = m1.title;
+        if (hp) hp.textContent = m1.desc;
+      }
+    }
+
+    renderP1();
+    window.addEventListener('lkpd:updated', renderP1);
+  </script>
+</body>
+</html>

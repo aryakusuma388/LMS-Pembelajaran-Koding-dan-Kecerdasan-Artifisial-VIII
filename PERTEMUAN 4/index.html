@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertemuan 4 • SMP TELKOM MAKASSAR</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-base="../" data-active="p4" data-theme="indigo" data-width="narrow" data-crumb="Pertemuan 4">
+  <main class="lms-page">
+    <section class="lms-hero">
+      <div class="lms-hero-info">
+        <div class="lms-hero-eyebrow" id="mEyebrow">Modul 04 • Segera Hadir</div>
+        <h1 id="mTitle">Pertemuan 4</h1>
+        <p id="mDesc">Folder <code>PERTEMUAN 4/</code> sudah tersedia dan siap diisi aktivitas &amp; materi oleh guru.</p>
+      </div>
+    </section>
+
+    <section class="lesson-list" id="mLessonList" aria-label="Daftar folder aktivitas Pertemuan 4"></section>
+
+    <section class="panel" id="materi" style="display:none;">
+      <div class="panel-head">
+        <div>
+          <h2>File Umum (Belum Masuk Folder)</h2>
+          <p>File yang belum dikelompokkan ke folder tertentu.</p>
+        </div>
+        <a href="LKPD/index.html" class="btn btn-sm btn-soft">Folder LKPD</a>
+      </div>
+      <div id="mMaterialsHost"></div>
+    </section>
+
+    <nav class="player-nav">
+      <a href="../PERTEMUAN%203/index.html" class="btn btn-sm">← Pertemuan 3</a>
+      <a href="../PERTEMUAN%205/index.html" class="btn btn-sm">Pertemuan 5 →</a>
+    </nav>
+  </main>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/lms-shell.js"></script>
+  <script>
+    function renderMeetingPage() {
+      const m = LKPD.getMeeting(4);
+      if (m) {
+        document.getElementById('mEyebrow').textContent = 'Modul 04 • ' + (m.status === 'active' ? 'Aktif' : 'Segera Hadir');
+        document.getElementById('mTitle').textContent = m.title;
+        document.getElementById('mDesc').textContent = m.desc;
+      }
+      LKPD.renderMeetingLessonCards(4, 'mLessonList', 'mMaterialsHost', '../');
+      LKPD.renderMeetingMaterials(4, 'mMaterialsHost', '', 'materi');
+    }
+    renderMeetingPage();
+    window.addEventListener('lkpd:updated', renderMeetingPage);
+  </script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+/* ==========================================================================
+   PORTAL DIGITS — LOGIN PAGE (SMP TELKOM MAKASSAR)
+   Split 50/50 Layout • Telkom Crimson Left Panel • Floating 3D Sphere
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f8f9fc;
+  color: #1c2038;
+  -webkit-font-smoothing: antialiased;
+}
+
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   Left Hero Panel (Red Telkom Backdrop + 3D Characters + Curved Dome)
+   ========================================================================== */
+.login-hero {
+  position: relative;
+  background: linear-gradient(150deg, #dc2f3a 0%, #c8222c 60%, #b41b25 100%);
+  border-radius: 0 36px 36px 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 34px 24px 0;
+  min-height: 100vh;
+}
+
+/* Soft concentric red arcs mirroring the uploaded screenshot */
+.login-hero::before {
+  content: '';
+  position: absolute;
+  inset: -120px -120px auto auto;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  border: 68px solid rgba(255, 255, 255, 0.045);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.login-hero-brand {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  user-select: none;
+  text-shadow: 0 2px 10px rgba(120, 12, 20, 0.28);
+}
+
+.ypt-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.96;
+}
+.ypt-main {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-left: 2px;
+}
+
+.login-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.login-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 180px;
+  background: linear-gradient(180deg, rgba(196, 34, 44, 0.55) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.login-hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 72%;
+  display: block;
+}
+
+/* Floating glossy 3D slate-purple sphere on the seam */
+.seam-sphere {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  background: radial-gradient(circle at 32% 28%, #a6ace0 0%, #6d74b0 42%, #474d82 82%, #373c6a 100%);
+  box-shadow:
+    -8px 16px 28px rgba(45, 50, 96, 0.34),
+    inset 0 -8px 16px rgba(32, 36, 72, 0.38);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Right Form Panel (White + Subtle Flowing Wave)
+   ========================================================================== */
+.login-panel {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 85% 95%, rgba(226, 232, 245, 0.55) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 88%, rgba(235, 238, 248, 0.6) 0%, transparent 48%),
+    #fafbfe;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 44px;
+  min-height: 100vh;
+}
+
+.login-card-wrap {
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Floating white rounded square badge containing assets/logo.jpg */
+.login-logo-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #eef0f6;
+  box-shadow: 0 8px 22px -6px rgba(42, 47, 82, 0.16);
+  display: grid;
+  place-items: center;
+  margin-bottom: 56px;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.login-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.06) contrast(1.06);
+  border-radius: 6px;
+}
+
+.login-title {
+  margin: 0 0 6px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #161930;
+  line-height: 1.2;
+}
+
+.login-subtitle {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #7c829a;
+}
+
+.login-field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5c627a;
+  margin-bottom: 8px;
+}
+
+/* Segmented Role Toggle (Siswa | Pegawai) */
+.role-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f1f3f8;
+  border-radius: 10px;
+  padding: 3px;
+  margin-bottom: 20px;
+}
+
+.role-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #2f334f;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.role-btn:hover { color: #161930; }
+
+.role-btn.active {
+  background: #4e5484;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px -4px rgba(78, 84, 132, 0.45);
+}
+
+/* Inputs */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555b73;
+  margin-bottom: 6px;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #dce5f5;
+  background: #ebf2ff;
+  color: #161930;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.login-input.has-icon {
+  padding-right: 44px;
+}
+
+.login-input:focus {
+  border-color: #4e5484;
+  background: #f5f8ff;
+  box-shadow: 0 0 0 3px rgba(78, 84, 132, 0.16);
+}
+
+.eye-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: #2f334f;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+}
+.eye-btn:hover { background: rgba(78, 84, 132, 0.1); }
+
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -4px 0 22px;
+}
+
+.forgot-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #c92a35;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.forgot-link:hover { color: #a11c26; }
+
+/* Alert Message */
+.login-alert {
+  display: none;
+  margin-bottom: 14px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff0f0;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.login-alert.show { display: block; }
+
+/* Submit Button */
+.login-submit {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #4e5484;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+  box-shadow: 0 6px 16px -6px rgba(78, 84, 132, 0.55);
+}
+.login-submit:hover { background: #3e436e; transform: translateY(-1px); }
+.login-submit:active { transform: translateY(0); }
+
+/* Secondary Menu */
+.menu-more {
+  margin-top: 22px;
+}
+.menu-more-title {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #20243d;
+}
+.outline-action {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 1.5px solid #4e5484;
+  background: #ffffff;
+  color: #20243d;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.outline-action:last-child { margin-bottom: 0; }
+.outline-action:hover {
+  background: #f0f2fa;
+}
+
+/* Info Modal */
+.login-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(22, 25, 48, 0.6);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.login-modal-backdrop.open { display: flex; }
+.login-modal {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 52px rgba(22, 25, 48, 0.28);
+}
+.login-modal-head {
+  background: #f0f2fa;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e8f2;
+}
+.login-modal-head h3 { margin: 0; font-size: 15px; font-weight: 800; color: #1c2038; }
+.login-modal-close {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  color: #555b73;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.login-modal-close:hover { background: rgba(78, 84, 132, 0.1); }
+.login-modal-body {
+  padding: 18px;
+  font-size: 13.5px;
+  color: #4a4f69;
+  line-height: 1.6;
+}
+.login-modal-foot {
+  padding: 12px 18px;
+  border-top: 1px solid #e5e8f2;
+  display: flex;
+  justify-content: flex-end;
+}
+.modal-ok-btn {
+  border: none;
+  background: #4e5484;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Subtle bottom wave SVG */
+.login-wave {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 180px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .login-shell {
+    grid-template-columns: 1fr;
+  }
+  .login-hero {
+    display: none;
+  }
+  .seam-sphere {
+    display: none;
+  }
+  .login-logo-badge {
+    margin-bottom: 32px;
+  }
+  .login-panel {
+    padding: 32px 20px;
+  }
+}

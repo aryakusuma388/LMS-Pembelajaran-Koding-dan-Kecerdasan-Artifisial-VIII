@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tes Formatif • Pertemuan 1 • Telkom Learn LMS</title>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body data-base="../../../" data-active="p1-tes" data-theme="navy" data-width="narrow"
+  data-parent-label="Pertemuan 1" data-parent-href="../../index.html" data-crumb="Tes Formatif">
+  <main class="lms-page">
+    <!-- LMS Activity Action Bar -->
+    <div class="activity-bar no-print">
+      <div class="activity-bar-left">
+        <span class="save-status" id="saveStatus">✓ Tersimpan otomatis</span>
+        <button type="button" class="btn btn-sm btn-soft" onclick="LKPD.openModal('tes-formatif.jpg', 'Lembar Asli — Tes Formatif')">🖼️ Lembar Asli</button>
+      </div>
+      <div class="activity-bar-right">
+        <button type="button" class="btn btn-sm" id="btnExport">⬇️ Unduh .txt</button>
+        <button type="button" class="btn btn-sm" onclick="window.print()">🖨️ Cetak / PDF</button>
+        <button type="button" class="btn btn-sm btn-danger-ghost" id="btnReset">↺ Ulangi</button>
+        <button type="button" class="btn btn-sm btn-soft" id="btnDoneTop">○ Tandai Selesai</button>
+      </div>
+    </div>
+
+    <article class="sheet">
+      <div class="sheet-banner">
+        <span class="sheet-kicker">Pertemuan 1 • Evaluasi 4 / 4</span>
+        <h1>TES FORMATIF</h1>
+        <p>Pilihlah jawaban yang paling tepat</p>
+      </div>
+
+      <!-- Identitas -->
+      <section class="identity-box" aria-label="Identitas Peserta Didik">
+        <div class="identity-row">
+          <div class="identity-field">
+            <label for="id_kelompok">Nama / Kelompok:</label>
+            <input type="text" id="id_kelompok" placeholder="Nama siswa atau kelompok">
+          </div>
+          <div class="identity-field">
+            <label for="id_kelas">Kelas:</label>
+            <input type="text" id="id_kelas" placeholder="Contoh: VIII-A">
+          </div>
+        </div>
+        <div class="identity-row">
+          <div class="identity-field">
+            <label for="id_anggota">Anggota:</label>
+            <input type="text" id="id_anggota" placeholder="Kosongkan jika dikerjakan individu">
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress -->
+      <div class="quiz-progress-box no-print">
+        <span class="label" id="quizProgressText">0 / 10 soal terjawab</span>
+        <div class="progress-bar"><div class="progress-fill" id="quizProgressBar"></div></div>
+      </div>
+
+      <!-- Score Banner -->
+      <div class="quiz-score-card" id="scoreCard" role="status">
+        <div>
+          <div style="font-size:12px; font-weight:700; opacity:0.9; text-transform:uppercase; letter-spacing:0.06em;">Hasil Pilihan Ganda (No. 1–8)</div>
+          <div id="scoreSummary" style="font-size:15.5px; font-weight:600; margin-top:4px;"></div>
+        </div>
+        <div class="score-big" id="scoreBig">0/8</div>
+      </div>
+
+      <!-- Pilihan Ganda -->
+      <section class="mission">
+        <div class="mission-header">
+          <h2 class="mission-title">Pilihan Ganda (Nomor 1–8)</h2>
+          <button type="button" class="btn btn-sm btn-primary no-print" id="btnCheckQuiz">✓ Periksa Jawaban PG</button>
+        </div>
+        <div id="mcqContainer"></div>
+      </section>
+
+      <!-- Uraian -->
+      <section class="mission">
+        <div class="mission-header">
+          <h2 class="mission-title">Uraian</h2>
+        </div>
+
+        <div class="quiz-q">
+          <p class="quiz-q-title"><span class="quiz-q-num">9.</span><span>Jelaskan cara kerja AI dengan contoh kamera HP yang mengenali wajah!</span></p>
+          <textarea class="sheet-textarea" id="essay9" placeholder="Jelaskan mulai dari tahap Input, Proses Analisis, Pengambilan Keputusan, hingga Output..."></textarea>
+          <div class="textarea-meta">
+            <span>Gunakan 4 tahap cara kerja AI: Input → Analisis → Keputusan → Output.</span>
+            <span id="essay9Words">0 kata</span>
+          </div>
+        </div>
+
+        <div class="quiz-q">
+          <p class="quiz-q-title"><span class="quiz-q-num">10.</span><span>Mengapa manusia tetap harus memegang kendali dalam penggunaan AI?</span></p>
+          <textarea class="sheet-textarea" id="essay10" placeholder="Tuliskan alasanmu mengenai perasaan, kesadaran, moral, dan tanggung jawab manusia..."></textarea>
+          <div class="textarea-meta">
+            <span>Hubungkan dengan etika, empati, dan penggunaan AI yang bertanggung jawab.</span>
+            <span id="essay10Words">0 kata</span>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- LMS Player Footer Navigation -->
+    <nav class="player-nav no-print" aria-label="Navigasi aktivitas">
+      <a href="../LKPD%202%20-%20AI,%20Manusia,%20atau%20Keduanya/index.html" class="btn btn-sm">← LKPD 2: Aktivitas 3.1</a>
+      <button type="button" class="btn btn-sm btn-success" id="btnFinishModule">✓ Selesaikan Pertemuan 1 &amp; Kembali</button>
+    </nav>
+  </main>
+
+  <script src="../../../assets/app.js"></script>
+  <script src="../../../assets/lms-shell.js"></script>
+  <script>
+    const QUESTIONS = [
+      {
+        num: 1,
+        text: 'AI adalah bidang ilmu komputer yang mempelajari cara membuat mesin yang ....',
+        options: { a: 'selalu terhubung listrik', b: 'mampu mengerjakan tugas yang butuh kecerdasan', c: 'memiliki perasaan', d: 'menggantikan semua manusia' },
+        answer: 'b',
+        explain: 'AI mempelajari cara membuat mesin/sistem mampu melakukan tugas yang biasanya membutuhkan kecerdasan manusia.'
+      },
+      {
+        num: 2,
+        text: 'Tokoh yang memperkenalkan Turing Test adalah ....',
+        options: { a: 'John McCarthy', b: 'Charles Babbage', c: 'Alan Turing', d: 'Bill Gates' },
+        answer: 'c',
+        explain: 'Alan Turing memperkenalkan Turing Test pada tahun 1950-an sebagai tolok ukur kecerdasan mesin.'
+      },
+      {
+        num: 3,
+        text: 'Istilah Artificial Intelligence diperkenalkan secara resmi pada tahun ....',
+        options: { a: '1956', b: '1945', c: '1975', d: '1990' },
+        answer: 'a',
+        explain: 'Istilah Artificial Intelligence diperkenalkan secara resmi oleh John McCarthy pada tahun 1956 dalam konferensi Dartmouth.'
+      },
+      {
+        num: 4,
+        text: 'Contoh penerapan AI yang tepat adalah ....',
+        options: { a: 'kalkulator saku menjumlahkan angka', b: 'lampu menyala saat sakelar ditekan', c: 'aplikasi merekomendasikan video sesuai minat', d: 'kipas angin berputar' },
+        answer: 'c',
+        explain: 'Aplikasi media sosial menggunakan AI untuk menganalisis minat pengguna dan memberikan rekomendasi video.'
+      },
+      {
+        num: 5,
+        text: 'Salah satu perbedaan manusia dengan AI adalah manusia ....',
+        options: { a: 'bekerja berdasarkan program saja', b: 'memiliki moral dan empati', c: 'tidak bisa mencipta', d: 'hanya mengolah angka' },
+        answer: 'b',
+        explain: 'Berdasarkan Tabel 3.1, manusia memiliki moral dan empati, sedangkan AI bergantung pada aturan yang dibuat manusia.'
+      },
+      {
+        num: 6,
+        text: 'Urutan cara kerja AI yang benar adalah ....',
+        options: { a: 'output, input, analisis, keputusan', b: 'analisis, input, output, keputusan', c: 'input, keputusan, analisis, output', d: 'input, analisis, keputusan, output' },
+        answer: 'd',
+        explain: 'Tahapan cara kerja AI adalah: Input Data → Proses Analisis → Pengambilan Keputusan → Output.'
+      },
+      {
+        num: 7,
+        text: 'Saat AI mencari pola dalam data, tahap yang berlangsung adalah ....',
+        options: { a: 'proses analisis', b: 'input', c: 'output', d: 'penyimpanan daya' },
+        answer: 'a',
+        explain: 'Pada tahap Proses Analisis, AI mencari pola dan hubungan dalam data menggunakan algoritma tertentu.'
+      },
+      {
+        num: 8,
+        text: 'Sikap yang bertanggung jawab saat memakai AI adalah ....',
+        options: { a: 'menyalin semua jawaban AI', b: 'memeriksa kembali informasi dari AI', c: 'membagikan data pribadi', d: 'mengakui karya AI sebagai karya sendiri' },
+        answer: 'b',
+        explain: 'AI tidak selalu benar sehingga pengguna harus kritis dan memeriksa kembali informasi yang diberikan AI.'
+      }
+    ];
+
+    let state = Object.assign({ mcq: {}, checked: false, essay9: '', essay10: '' }, LKPD.read(LKPD.keys.p1_tes, {}));
+    if (!state.mcq) state.mcq = {};
+
+    const save = () => { LKPD.write(LKPD.keys.p1_tes, state); updateProgress(); };
+
+    function updateProgress() {
+      let answered = QUESTIONS.filter((q) => Boolean(state.mcq[q.num])).length;
+      if ((state.essay9 || '').trim().length > 0) answered++;
+      if ((state.essay10 || '').trim().length > 0) answered++;
+      document.getElementById('quizProgressText').textContent = `${answered} / 10 soal terjawab`;
+      document.getElementById('quizProgressBar').style.width = `${(answered / 10) * 100}%`;
+    }
+
+    LKPD.bindIdentity();
+    LKPD.bindDoneButton('btnDoneTop', 'tes', '✓ Selesai', '○ Tandai Selesai');
+
+    document.getElementById('btnFinishModule').addEventListener('click', () => {
+      LKPD.setDone('tes', true);
+      window.location.href = '../../index.html';
+    });
+
+    const container = document.getElementById('mcqContainer');
+    function renderQuiz() {
+      container.innerHTML = QUESTIONS.map((q) => {
+        const picked = state.mcq[q.num] || '';
+        const qClass = state.checked ? (picked === q.answer ? 'quiz-q correct' : 'quiz-q wrong') : 'quiz-q';
+        const optsHtml = Object.entries(q.options).map(([key, label]) => {
+          let cls = 'option-label';
+          if (state.checked) {
+            if (key === q.answer) cls += ' is-right';
+            else if (picked === key && key !== q.answer) cls += ' is-wrong';
+          } else if (picked === key) cls += ' selected';
+          return `
+            <label class="${cls}">
+              <input type="radio" name="q_${q.num}" value="${key}" ${picked === key ? 'checked' : ''}>
+              <span><strong>${key}.</strong> ${label}</span>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <div class="${qClass}">
+            <p class="quiz-q-title"><span class="quiz-q-num">${q.num}.</span><span>${q.text}</span></p>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="explanation ${state.checked ? 'show' : ''}">
+              <strong>Pembahasan (Kunci: ${q.answer.toUpperCase()}):</strong> ${q.explain}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          state.mcq[Number(radio.name.replace('q_', ''))] = radio.value;
+          state.checked = false;
+          document.getElementById('scoreCard').classList.remove('show');
+          save();
+          renderQuiz();
+        });
+      });
+
+      if (state.checked) showScore();
+    }
+
+    function showScore() {
+      const right = QUESTIONS.filter((q) => state.mcq[q.num] === q.answer).length;
+      const pct = Math.round((right / QUESTIONS.length) * 100);
+      document.getElementById('scoreCard').classList.add('show');
+      document.getElementById('scoreBig').textContent = `${right}/${QUESTIONS.length}`;
+      document.getElementById('scoreSummary').textContent = pct === 100
+        ? `Skor ${pct} — Sempurna! Kamu memahami materi AI dengan sangat baik.`
+        : pct >= 75
+          ? `Skor ${pct} — Bagus sekali! Pelajari pembahasan untuk soal yang belum tepat.`
+          : `Skor ${pct} — Terus semangat! Baca kembali pembahasan dan materi Pertemuan 1.`;
+    }
+
+    document.getElementById('btnCheckQuiz').addEventListener('click', () => {
+      const cnt = QUESTIONS.filter((q) => Boolean(state.mcq[q.num])).length;
+      if (cnt < QUESTIONS.length && !confirm(`Baru ${cnt} dari 8 soal pilihan ganda yang dijawab. Tetap periksa sekarang?`)) return;
+      state.checked = true;
+      save();
+      renderQuiz();
+      document.getElementById('scoreCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    const e9 = document.getElementById('essay9');
+    const e10 = document.getElementById('essay10');
+    e9.value = state.essay9 || '';
+    e10.value = state.essay10 || '';
+    e9.addEventListener('input', () => { state.essay9 = e9.value; save(); });
+    e10.addEventListener('input', () => { state.essay10 = e10.value; save(); });
+    LKPD.bindWordCount('essay9', 'essay9Words');
+    LKPD.bindWordCount('essay10', 'essay10Words');
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      let right = 0;
+      const pgLines = QUESTIONS.map((q) => {
+        const ans = state.mcq[q.num] || '-';
+        const ok = ans === q.answer;
+        if (ok) right++;
+        return `  ${q.num}. Jawaban: ${ans.toUpperCase()} ${state.checked ? `(Kunci: ${q.answer.toUpperCase()} — ${ok ? 'Benar' : 'Salah'})` : ''}`;
+      });
+      const lines = [
+        '=== TES FORMATIF PERTEMUAN 1 ===',
+        LKPD.getIdentityText(),
+        state.checked ? `Skor Pilihan Ganda: ${right}/8 (${Math.round((right / 8) * 100)})` : 'Skor Pilihan Ganda: Belum diperiksa',
+        '',
+        'PILIHAN GANDA:',
+        ...pgLines,
+        '',
+        'URAIAN:',
+        '9. Cara kerja AI pada kamera HP yang mengenali wajah:',
+        state.essay9 || '-',
+        '',
+        '10. Mengapa manusia tetap harus memegang kendali dalam penggunaan AI:',
+        state.essay10 || '-'
+      ];
+      LKPD.downloadText('Tes-Formatif-Pertemuan-1.txt', lines.join('\n'));
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (!confirm('Ulangi Tes Formatif dan hapus semua jawaban?')) return;
+      state = { mcq: {}, checked: false, essay9: '', essay10: '' };
+      LKPD.remove(LKPD.keys.p1_tes);
+      LKPD.setDone('tes', false);
+      e9.value = '';
+      e10.value = '';
+      document.getElementById('essay9Words').textContent = '0 kata';
+      document.getElementById('essay10Words').textContent = '0 kata';
+      document.getElementById('scoreCard').classList.remove('show');
+      renderQuiz();
+      updateProgress();
+      LKPD.toast('Tes Formatif telah direset.');
+    });
+
+    renderQuiz();
+    updateProgress();
+  </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD 2: AI, Manusia, atau Keduanya? • Telkom Learn LMS</title>
+  <link rel="stylesheet" href="../../../assets/styles.css">
+</head>
+<body data-base="../../../" data-active="p1-lkpd2" data-theme="orange" data-width="narrow"
+  data-parent-label="Pertemuan 1" data-parent-href="../../index.html" data-crumb="LKPD 2: Aktivitas 3.1">
+  <main class="lms-page">
+    <!-- LMS Activity Action Bar -->
+    <div class="activity-bar no-print">
+      <div class="activity-bar-left">
+        <span class="save-status" id="saveStatus">✓ Tersimpan otomatis</span>
+        <button type="button" class="btn btn-sm btn-soft" onclick="LKPD.openModal('lkpd-2-ai-manusia-keduanya.png', 'Lembar Asli — LKPD 2 (Aktivitas 3.1)')">🖼️ Lembar Asli</button>
+      </div>
+      <div class="activity-bar-right">
+        <button type="button" class="btn btn-sm" id="btnExport">⬇️ Unduh .txt</button>
+        <button type="button" class="btn btn-sm" onclick="window.print()">🖨️ Cetak / PDF</button>
+        <button type="button" class="btn btn-sm btn-danger-ghost" id="btnReset">↺ Reset</button>
+        <button type="button" class="btn btn-sm btn-soft" id="btnDoneTop">○ Tandai Selesai</button>
+      </div>
+    </div>
+
+    <article class="sheet">
+      <div class="sheet-banner">
+        <span class="sheet-kicker">Pertemuan 1 • Aktivitas 3 / 4</span>
+        <h1>LKPD 2 (AKTIVITAS 3.1): AI, MANUSIA, ATAU KEDUANYA?</h1>
+        <p>Beri tanda centang (✓) dan tulis alasanmu</p>
+      </div>
+
+      <!-- Identitas Kelompok -->
+      <section class="identity-box" aria-label="Identitas Kelompok">
+        <div class="identity-row">
+          <div class="identity-field">
+            <label for="id_kelompok">Kelompok:</label>
+            <input type="text" id="id_kelompok" placeholder="Contoh: Kelompok 1">
+          </div>
+          <div class="identity-field">
+            <label for="id_kelas">Kelas:</label>
+            <input type="text" id="id_kelas" placeholder="Contoh: VIII-A">
+          </div>
+        </div>
+        <div class="identity-row">
+          <div class="identity-field">
+            <label for="id_anggota">Anggota:</label>
+            <input type="text" id="id_anggota" placeholder="Tulis nama seluruh anggota kelompok...">
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian A -->
+      <section class="mission">
+        <div class="mission-header">
+          <h2 class="mission-title">A. Tentukan pelakunya</h2>
+        </div>
+        <p class="mission-hint">Klik salah satu kotak untuk memberi tanda centang (✓) pada setiap kegiatan, lalu tuliskan alasannya.</p>
+
+        <div class="table-wrap">
+          <table class="lkpd-table">
+            <thead>
+              <tr>
+                <th style="width: 30%;">Kegiatan</th>
+                <th class="center" style="width: 9%;">AI</th>
+                <th class="center" style="width: 11%;">Manusia</th>
+                <th class="center" style="width: 12%;">Keduanya</th>
+                <th style="width: 38%;">Alasan</th>
+              </tr>
+            </thead>
+            <tbody id="activitiesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bagian B -->
+      <section class="mission">
+        <div class="mission-header">
+          <h2 class="mission-title">B. Mengapa tidak semua tugas bisa digantikan AI?</h2>
+        </div>
+        <textarea class="sheet-textarea" id="whyNotAllInput" placeholder="Tuliskan penjelasan kelompokmu mengenai keterbatasan AI dibanding manusia (misalnya perasaan, moral, empati, kesadaran)..."></textarea>
+        <div class="textarea-meta">
+          <span>Tip: Bandingkan berdasarkan Tabel 3.1 (Cara berpikir, Kreativitas, Nilai &amp; etika, Pengambilan keputusan).</span>
+          <span id="whyNotAllWords">0 kata</span>
+        </div>
+      </section>
+
+      <!-- Bagian C -->
+      <section class="mission">
+        <div class="mission-header">
+          <h2 class="mission-title">C. Rancang alur kerja AI. Pilih satu aplikasi:</h2>
+        </div>
+
+        <div class="app-picker">
+          <input type="text" id="appNameInput" placeholder="Ketik nama aplikasi pilihanmu...">
+        </div>
+        <div class="chip-row no-print" aria-label="Saran aplikasi">
+          <span style="font-size:12px; color:var(--ink-muted); align-self:center; margin-right:4px;">Contoh cepat:</span>
+          <button type="button" class="chip" data-app="Kamera HP (Deteksi Wajah)">Kamera HP</button>
+          <button type="button" class="chip" data-app="YouTube (Rekomendasi Video)">YouTube</button>
+          <button type="button" class="chip" data-app="Google Maps (Navigasi Rute)">Google Maps</button>
+          <button type="button" class="chip" data-app="Asisten Virtual (Google Assistant / Siri)">Asisten Virtual</button>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-step">
+            <div class="workflow-step-head"><span>Input</span><span class="step-num">01</span></div>
+            <textarea id="wf_input" placeholder="Data apa yang diterima AI? (teks, suara, gambar, atau angka)"></textarea>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step-head"><span>Analisis</span><span class="step-num">02</span></div>
+            <textarea id="wf_analisis" placeholder="Pola apa yang dicari atau dibandingkan AI dengan data sebelumnya?"></textarea>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step-head"><span>Keputusan</span><span class="step-num">03</span></div>
+            <textarea id="wf_keputusan" placeholder="Prediksi atau keputusan apa yang dibuat oleh AI?"></textarea>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step-head"><span>Output</span><span class="step-num">04</span></div>
+            <textarea id="wf_output" placeholder="Hasil akhir apa yang diberikan AI kepada pengguna?"></textarea>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- LMS Player Footer Navigation -->
+    <nav class="player-nav no-print" aria-label="Navigasi aktivitas">
+      <a href="../LKPD%201%20-%20Detektif%20AI/index.html" class="btn btn-sm">← LKPD 1: Detektif AI</a>
+      <button type="button" class="btn btn-sm btn-primary" id="btnCompleteNext">Tandai Selesai &amp; Lanjut ke Tes Formatif →</button>
+    </nav>
+  </main>
+
+  <script src="../../../assets/app.js"></script>
+  <script src="../../../assets/lms-shell.js"></script>
+  <script>
+    const ACTIVITIES = [
+      'Mendeteksi wajah pada kamera',
+      'Mengambil keputusan etis',
+      'Memberikan rekomendasi video',
+      'Menyelesaikan konflik sosial'
+    ];
+    const CHOICES = ['AI', 'Manusia', 'Keduanya'];
+    function emptyState() {
+      return {
+        activities: ACTIVITIES.map(() => ({ choice: '', reason: '' })),
+        whyNotAll: '',
+        appName: '',
+        workflow: { input: '', analisis: '', keputusan: '', output: '' }
+      };
+    }
+
+    let state = Object.assign(emptyState(), LKPD.read(LKPD.keys.p1_lkpd2, {}));
+    if (!Array.isArray(state.activities) || state.activities.length !== ACTIVITIES.length) {
+      state.activities = ACTIVITIES.map(() => ({ choice: '', reason: '' }));
+    }
+    if (!state.workflow) state.workflow = { input: '', analisis: '', keputusan: '', output: '' };
+
+    const save = () => LKPD.write(LKPD.keys.p1_lkpd2, state);
+    const escapeAttr = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+    LKPD.bindIdentity();
+    LKPD.bindDoneButton('btnDoneTop', 'lkpd2', '✓ Selesai', '○ Tandai Selesai');
+
+    document.getElementById('btnCompleteNext').addEventListener('click', () => {
+      LKPD.setDone('lkpd2', true);
+      window.location.href = '../Tes%20Formatif/index.html';
+    });
+
+    const tbody = document.getElementById('activitiesBody');
+    function renderActivities() {
+      tbody.innerHTML = ACTIVITIES.map((label, idx) => {
+        const cur = state.activities[idx] || { choice: '', reason: '' };
+        const btns = CHOICES.map((c) => `
+          <td class="center">
+            <button type="button" class="check-btn ${cur.choice === c ? 'active' : ''}"
+              data-idx="${idx}" data-choice="${c}" aria-pressed="${cur.choice === c}"
+              aria-label="${label} — ${c}">✓</button>
+          </td>
+        `).join('');
+        return `
+          <tr>
+            <td style="font-weight:600;">${label}</td>
+            ${btns}
+            <td><input type="text" class="cell-input reason-input" data-idx="${idx}" value="${escapeAttr(cur.reason)}" placeholder="Tulis alasanmu..."></td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.check-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const choice = btn.dataset.choice;
+          state.activities[idx].choice = (state.activities[idx].choice === choice) ? '' : choice;
+          save();
+          renderActivities();
+        });
+      });
+      tbody.querySelectorAll('.reason-input').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          state.activities[Number(inp.dataset.idx)].reason = inp.value;
+          save();
+        });
+      });
+    }
+    renderActivities();
+
+    const whyEl = document.getElementById('whyNotAllInput');
+    whyEl.value = state.whyNotAll || '';
+    whyEl.addEventListener('input', () => { state.whyNotAll = whyEl.value; save(); });
+    LKPD.bindWordCount('whyNotAllInput', 'whyNotAllWords');
+
+    const appEl = document.getElementById('appNameInput');
+    appEl.value = state.appName || '';
+    appEl.addEventListener('input', () => { state.appName = appEl.value; save(); });
+    document.querySelectorAll('.chip[data-app]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        appEl.value = chip.dataset.app;
+        state.appName = chip.dataset.app;
+        save();
+        appEl.focus();
+      });
+    });
+
+    ['input', 'analisis', 'keputusan', 'output'].forEach((k) => {
+      const el = document.getElementById(`wf_${k}`);
+      el.value = state.workflow[k] || '';
+      el.addEventListener('input', () => { state.workflow[k] = el.value; save(); });
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const lines = [
+        '=== LKPD 2 (AKTIVITAS 3.1): AI, MANUSIA, ATAU KEDUANYA? ===',
+        LKPD.getIdentityText(),
+        '',
+        'A. TENTUKAN PELAKUNYA:',
+        ...ACTIVITIES.map((act, i) => `  - ${act}: [${state.activities[i].choice || '-'}] | Alasan: ${state.activities[i].reason || '-'}`),
+        '',
+        'B. MENGAPA TIDAK SEMUA TUGAS BISA DIGANTIKAN AI?',
+        state.whyNotAll || '-',
+        '',
+        `C. ALUR KERJA AI (${state.appName || 'Belum dipilih'}):`,
+        `  1. Input     : ${state.workflow.input || '-'}`,
+        `  2. Analisis  : ${state.workflow.analisis || '-'}`,
+        `  3. Keputusan : ${state.workflow.keputusan || '-'}`,
+        `  4. Output    : ${state.workflow.output || '-'}`
+      ];
+      LKPD.downloadText('LKPD-2-AI-Manusia-Keduanya.txt', lines.join('\n'));
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (!confirm('Hapus semua jawaban di LKPD 2 ini?')) return;
+      state = emptyState();
+      LKPD.remove(LKPD.keys.p1_lkpd2);
+      LKPD.setDone('lkpd2', false);
+      renderActivities();
+      whyEl.value = '';
+      document.getElementById('whyNotAllWords').textContent = '0 kata';
+      appEl.value = '';
+      ['input', 'analisis', 'keputusan', 'output'].forEach((k) => { document.getElementById(`wf_${k}`).value = ''; });
+      LKPD.toast('Isian LKPD 2 telah direset.');
+    });
+  </script>
+</body>
+</html>
